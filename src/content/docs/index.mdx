@@ -1,0 +1,46 @@
+---
+title: Opsore Documentation
+description: A complete guide to understanding and using the Opsore service desk platform.
+template: splash
+hero:
+  tagline: From incidents to assets, CMDB and automation — every Opsore module, explained in plain language.
+  actions:
+    - text: Get started
+      link: /getting-started/what-is-opsore/
+      icon: right-arrow
+    - text: Admin Center guide
+      link: /admin/admin-center/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Who are these docs for?
+
+<CardGrid>
+	<Card title="Requesters (End Users)" icon="open-book">
+		Anyone who needs to raise a ticket, request a service or check the status of a request.
+		Start with the [Self-Service Portal](/service-desk/self-service-portal/).
+	</Card>
+	<Card title="Technicians / Agents" icon="laptop">
+		People who work on incidents, problems and changes every day.
+		Read the [Incidents](/service-desk/incidents/) page first.
+	</Card>
+	<Card title="Admins" icon="setting">
+		People who configure Opsore for their organisation.
+		See [Guided Setup](/getting-started/guided-setup/) and the [Admin Center](/admin/admin-center/).
+	</Card>
+	<Card title="Asset & CMDB owners" icon="seti:db">
+		People who keep the record of hardware, software, CIs and vendors.
+		Start with [Assets](/assets-cmdb/assets/).
+	</Card>
+</CardGrid>
+
+## Popular pages
+
+<CardGrid>
+	<LinkCard title="How to create a new incident" href="/service-desk/incidents/#creating-a-new-incident" />
+	<LinkCard title="Change requests and CAB approval" href="/service-desk/changes/" />
+	<LinkCard title="SLA & OLA policies" href="/admin/sla-ola/" />
+	<LinkCard title="Business Rules and Workflows" href="/admin/automation/" />
+</CardGrid>

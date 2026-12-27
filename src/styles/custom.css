@@ -1,0 +1,103 @@
+/* Blue accent across the site (links, active sidebar item, buttons). */
+:root {
+	--sl-color-accent-low: #10245c;
+	--sl-color-accent: #0b5cff;
+	--sl-color-accent-high: #c7d7ff;
+	--opsore-navy: #00053d;
+	--opsore-blue: #1f3fd0;
+	--opsore-lavender: #a9a8f2;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #dbe6ff;
+	--sl-color-accent: #0b5cff;
+	--sl-color-accent-high: #132a6b;
+}
+
+/* Home page: one long gradient behind the whole top of the page — deep navy,
+   through blue, then fading softly into the normal page background, so the
+   colour never stops at a hard edge. */
+:root {
+	--opsore-fade-1: #2a2f9a;
+	--opsore-fade-2: #171a4a;
+}
+
+:root[data-theme='light'] {
+	--opsore-fade-1: var(--opsore-lavender);
+	--opsore-fade-2: #dcdcfa;
+}
+
+[data-has-hero] body {
+	background-image: linear-gradient(
+		180deg,
+		var(--opsore-navy) 0,
+		var(--opsore-navy) 5rem,
+		#0a1a7a 16rem,
+		var(--opsore-blue) 27rem,
+		var(--opsore-fade-1) 40rem,
+		var(--opsore-fade-2) 54rem,
+		var(--sl-color-bg) 72rem
+	);
+	background-repeat: no-repeat;
+}
+
+[data-has-hero] .hero {
+	--sl-color-white: #ffffff;
+	--sl-color-gray-2: #dce7ff;
+	--sl-color-text-accent: var(--opsore-navy);
+	--sl-color-black: #ffffff;
+	padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+/* Home page header picks up the same blue. */
+[data-has-hero] header.header {
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #ffffff;
+	--sl-color-gray-2: #dce7ff;
+	--sl-color-gray-3: #c7d7ff;
+	--sl-color-gray-5: rgba(255, 255, 255, 0.4);
+	--sl-color-gray-6: rgba(255, 255, 255, 0.16);
+	--sl-color-hairline-shade: transparent;
+	--sl-color-text-accent: #ffffff;
+	background-color: var(--opsore-navy);
+	border-bottom-color: transparent;
+}
+
+[data-has-hero] header.header site-search button[data-open-modal] {
+	background-color: rgba(255, 255, 255, 0.14);
+	border-color: rgba(255, 255, 255, 0.4);
+	color: #ffffff;
+}
+
+/* The language / theme dropdown lists are native menus: keep their options dark-on-light. */
+[data-has-hero] header.header select option {
+	color: #111827;
+	background: #ffffff;
+}
+
+/* Keep the logo readable on dark and blue backgrounds. */
+.site-title img {
+	background: #ffffff;
+	border-radius: 8px;
+	padding: 2px;
+}
+
+/* Home page buttons: dark navy primary, white secondary. */
+[data-has-hero] .hero .sl-link-button.primary {
+	border-color: rgba(255, 255, 255, 0.35);
+}
+
+[data-has-hero] .hero .sl-link-button.minimal {
+	background: #ffffff;
+	color: var(--opsore-navy);
+	padding-inline: 1.25rem;
+	border-radius: 999rem;
+}
+
+/* Cards (e.g. "Who are these docs for?"): small rounded corners and a soft shadow. */
+.card {
+	border-radius: 0.75rem;
+	box-shadow:
+		0 1px 2px rgba(0, 5, 61, 0.06),
+		0 6px 18px rgba(0, 5, 61, 0.1);
+}
