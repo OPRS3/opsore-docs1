@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import '@/styles/home.css';
 import AnnotatedScreenshot from '../AnnotatedScreenshot.astro';
+import VideoPlayer from '../VideoPlayer.astro';
 import { categories, customers, homeContent } from './content';
 import { GuideCarousel } from './GuideCarousel';
 import { icons } from './icons';
@@ -34,6 +35,7 @@ async function load(page: string) {
 const loadAll = (pages: string[]) => Promise.all(pages.map(load));
 
 const questions = await Promise.all(t.questions.items.map(async ({ q, a, page }) => ({ q, a, link: await load(page) })));
+const videoItems = await Promise.all(t.video.items.map(async (i) => ({ ...i, href: (await load(i.page)).href })));
 const paths = await Promise.all(
 	t.paths.items.map(async ({ role, icon, text, pages }) => ({ role, icon, text, links: await loadAll(pages) })),
 );
@@ -49,6 +51,35 @@ const eyebrow = 'px-3 py-1 text-sm';
 ---
 
 <div class="home not-content grid grid-cols-1 gap-20 pt-4 pb-12 md:gap-28">
+	<section class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+		<div class="grid justify-items-start">
+			<Badge className={eyebrow}>{t.video.eyebrow}</Badge>
+			<h2 class={`${heading} mb-4`} data-split>{t.video.title}</h2>
+			<p class="mb-6 text-lg leading-relaxed text-(--sl-color-white)">{t.video.text}</p>
+			<ul class="grid w-full gap-3">
+				{
+					videoItems.map(({ title, text, href }) => (
+						<li>
+							<a
+								href={href}
+								class="group flex items-center gap-4 rounded-xl border bg-card px-5 py-4 text-card-foreground transition duration-300 hover:border-primary hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+							>
+								<span class="flex-1">
+									<strong class="block">{title}</strong>
+									<span class="text-muted-foreground">{text}</span>
+								</span>
+								<ArrowRight className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1 dark:text-ring" />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="mx-auto w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl">
+			<VideoPlayer src="/videos/itsm-explainer.mp4" poster="/videos/itsm-explainer.webp" title={t.video.label} ratio="1 / 1" />
+		</div>
+	</section>
+
 	<section class={section}>
 		<Badge className={eyebrow}>{t.questions.eyebrow}</Badge>
 		<h2 class={heading} data-split>{t.questions.title}</h2>
