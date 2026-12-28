@@ -16,6 +16,7 @@ export interface HomeContent {
 		more: string;
 		items: { q: string; a: string; page: string }[];
 	};
+	video: { eyebrow: string; title: string; text: string; label: string; items: { title: string; text: string; page: string }[] };
 	paths: {
 		eyebrow: string;
 		title: string;
@@ -102,6 +103,18 @@ export const homeContent: Record<'en' | 'hinglish', HomeContent> = {
 				},
 			],
 		},
+		video: {
+			eyebrow: 'Watch: 1 minute',
+			title: 'IT service management, explained.',
+			text: 'Every request gets a priority and an owner, so nothing gets lost. Four ideas do most of the work:',
+			label: 'Video: what is IT service management?',
+			items: [
+				{ title: 'Incident', text: 'Something broke. Get it working again.', page: 'service-desk/incidents' },
+				{ title: 'Problem', text: 'It keeps breaking. Fix the root cause.', page: 'service-desk/problems' },
+				{ title: 'Change', text: 'You are updating something. Check it first.', page: 'service-desk/changes' },
+				{ title: 'Service request', text: 'You need something. Order it and track it.', page: 'service-desk/self-service-portal' },
+			],
+		},
 		paths: {
 			eyebrow: 'Find your path',
 			title: 'Pick your role and read in the right order.',
@@ -169,6 +182,18 @@ export const homeContent: Record<'en' | 'hinglish', HomeContent> = {
 					a: 'Kya dikhega, yeh aapke permission profile par depend karta hai, aur admin poora module bhi off kar sakta hai. Apne admin se dono check karwayein.',
 					page: 'admin/users-permissions',
 				},
+			],
+		},
+		video: {
+			eyebrow: 'Video: 1 minute',
+			title: 'IT service management, aasaan bhasha mein.',
+			text: 'Har request ko ek priority aur ek owner milta hai, taaki kuch chhoote nahi. Chaar baatein sabse zaroori hain:',
+			label: 'Video: IT service management kya hai?',
+			items: [
+				{ title: 'Incident', text: 'Kuch kharab hua. Use phir se chalu karein.', page: 'service-desk/incidents' },
+				{ title: 'Problem', text: 'Baar baar kharab hota hai. Asli wajah theek karein.', page: 'service-desk/problems' },
+				{ title: 'Change', text: 'Kuch update karna hai. Pehle jaanch lein.', page: 'service-desk/changes' },
+				{ title: 'Service request', text: 'Kuch chahiye. Request karein aur track karein.', page: 'service-desk/self-service-portal' },
 			],
 		},
 		paths: {

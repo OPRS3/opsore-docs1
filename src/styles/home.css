@@ -104,3 +104,8 @@
 		flex-shrink: 0;
 	}
 }
+
+/* The video sits in its own rounded frame, so it needs no outer margin here. */
+.home .opsore-video.not-content {
+	margin-block: 0;
+}

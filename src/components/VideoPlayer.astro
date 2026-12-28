@@ -12,9 +12,11 @@ interface Props {
 	poster?: string;
 	/** Optional subtitles file (.vtt), in the language of the page. */
 	captions?: string;
+	/** Shape of the video, width / height. */
+	ratio?: string;
 }
 
-const { src, title, poster, captions } = Astro.props;
+const { src, title, poster, captions, ratio = '16 / 9' } = Astro.props;
 
 // Files in public/ are served under the site's base path.
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -23,7 +25,7 @@ const url = (path?: string) =>
 const lang = Astro.currentLocale ?? 'en';
 ---
 
-<div class="opsore-video not-content">
+<div class="opsore-video not-content" style={`--ratio: ${ratio}`}>
 	<video-player>
 		<video-skin>
 			<video src={url(src)} poster={url(poster)} aria-label={title} playsinline preload="metadata">
@@ -46,6 +48,6 @@ const lang = Astro.currentLocale ?? 'en';
 	video-skin {
 		display: block;
 		width: 100%;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: var(--ratio);
 	}
 </style>
