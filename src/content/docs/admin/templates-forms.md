@@ -69,12 +69,12 @@ The self-service portal experience — a separate configuration can be created *
 
 ### Announcements
 
-Announcements for requesters and agents — such as planned maintenance or an outage notice. They appear in the *Announcements* section of the [portal home page](/service-desk/self-service-portal/).
+Announcements for requesters and agents — such as planned maintenance or an outage notice. They appear in the *Announcements* section of the [portal home page](/docs/product-documentation/service-desk/self-service-portal/).
 
 ## The flow for building a service catalog
 
 1. Create a **Service Category** (such as *Hardware*).
 2. Add **catalog items** to it (such as *New Laptop Request*) — from *Customize Catalog*.
-3. Build a **workflow** for the item — approvals and fulfillment tasks. ([Workflows](/admin/automation/#workflows))
+3. Build a **workflow** for the item — approvals and fulfillment tasks. ([Workflows](/docs/product-documentation/admin/automation/#workflows))
 4. Apply **Form Rules** if needed.
 5. Test it on the portal as a requester.

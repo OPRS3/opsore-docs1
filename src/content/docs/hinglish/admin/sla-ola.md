@@ -18,7 +18,7 @@ Har policy mein:
 - **Criteria** — extra conditions (jaise *Site is Head Office*).
 - **Response target** — pehla response kitni der mein.
 - **Resolution target** — poora solve kitni der mein.
-- **Business hours** — kis [business calendar](/hinglish/admin/instance-config/#business-calendar) par timer chalega.
+- **Business hours** — kis [business calendar](/docs/product-documentation/hinglish/admin/instance-config/#business-calendar) par timer chalega.
 - **Escalation levels** — time nikalne par kya ho.
 
 ### Example policies
@@ -81,7 +81,7 @@ Policy badalne ke baad agar naye tickets par purani policy lag rahi ho, to **Cle
 
 - Har ticket ke detail page par **SLA block** aur **SLA tab**.
 - Incidents list ka **SLA Compliance** column.
-- [SLA Dashboard](/hinglish/service-desk/sla-dashboard/) — poori team ka compliance.
+- [SLA Dashboard](/docs/product-documentation/hinglish/service-desk/sla-dashboard/) — poori team ka compliance.
 
 ## Common galtiyan
 

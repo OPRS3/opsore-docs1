@@ -16,7 +16,7 @@ An **endpoint agent** is a small piece of software installed on a workstation or
 - collects hardware and software **inventory**,
 - can run **remote commands**,
 - helps with software deployment and **compliance monitoring**,
-- enables [Opsore Desk](/service-desk/opsore-desk/) remote sessions.
+- enables [Opsore Desk](/docs/product-documentation/service-desk/opsore-desk/) remote sessions.
 
 ### The Agent Management page
 

@@ -39,4 +39,4 @@ The **Sessions** tab keeps a record of past and current sessions.
 - The **Technician guide** link at the top of the page has step-by-step instructions.
 - From **Settings** (or `Admin Center → Probes & Discovery → Opsore Desk settings`) an admin manages rollout, session rules and reports.
 
-Device not in the list? The endpoint agent has to be deployed on it first: [Discovery & Agents](/assets-cmdb/discovery-agents/)
+Device not in the list? The endpoint agent has to be deployed on it first: [Discovery & Agents](/docs/product-documentation/assets-cmdb/discovery-agents/)

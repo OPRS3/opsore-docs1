@@ -64,7 +64,7 @@ An **unticked** cell never fires. A **ticked** cell still respects each user's o
 
 **Reset to defaults** returns the grid to its defaults.
 
-For the SMS column to work, the SMS channel has to be set up first: [Channels](/admin/integrations-ai/#channels).
+For the SMS column to work, the SMS channel has to be set up first: [Channels](/docs/product-documentation/admin/integrations-ai/#channels).
 
 ### Notification sub-pages
 

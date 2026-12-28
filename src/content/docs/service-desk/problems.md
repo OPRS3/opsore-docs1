@@ -65,7 +65,7 @@ Click **New Problem**. The form sections are:
 A **validated workaround** is required before a Known Error (KEDB) can be published. You can leave it empty at first, but it must be filled in at publication time.
 :::
 
-Attachments are uploaded **after the problem is saved**. **Select Template** at the top lets you start from a pre-filled [problem template](/admin/templates-forms/).
+Attachments are uploaded **after the problem is saved**. **Select Template** at the top lets you start from a pre-filled [problem template](/docs/product-documentation/admin/templates-forms/).
 
 ## Root Cause Analysis (RCA)
 
@@ -75,7 +75,7 @@ Opsore supports three RCA methods:
 - **Fishbone** — sort causes into categories.
 - **Fault Tree** — work backwards from the failure to build a tree of causes.
 
-The default method is set by the admin in [Problem Management settings](/admin/customization/#problem-management).
+The default method is set by the admin in [Problem Management settings](/docs/product-documentation/admin/customization/#problem-management).
 
 ## Known Errors (KEDB)
 
@@ -86,4 +86,4 @@ Once the root cause is known and the workaround is validated, the problem can be
 
 ## From problem to change
 
-If the permanent fix needs a change to infrastructure, a **change request** is linked to the problem (the title carries a reference like `[Fix for PRB…]`). See [Changes](/service-desk/changes/).
+If the permanent fix needs a change to infrastructure, a **change request** is linked to the problem (the title carries a reference like `[Fix for PRB…]`). See [Changes](/docs/product-documentation/service-desk/changes/).

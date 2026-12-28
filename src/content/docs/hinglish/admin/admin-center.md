@@ -13,26 +13,26 @@ sidebar:
 
 - **Search in Setup** — setting ka naam type karke seedha wahan pahunchein.
 - **Health & Governance** — setup kitna ready hai (percentage).
-- **Modules** — kitne modules on hain. ([Modules](/hinglish/admin/modules/))
-- **Finish setting up your service desk** — [Guided Setup](/hinglish/getting-started/guided-setup/) ka progress aur **Continue setup** button.
+- **Modules** — kitne modules on hain. ([Modules](/docs/product-documentation/hinglish/admin/modules/))
+- **Finish setting up your service desk** — [Guided Setup](/docs/product-documentation/hinglish/getting-started/guided-setup/) ka progress aur **Continue setup** button.
 
 ## Settings ke groups
 
 | Group | Andar kya hai | Guide |
 | --- | --- | --- |
-| **Instance Configurations** | Tenant Identity & Branding, System Customization, Sites & Locations, Business Calendar, Departments, Categories, Organization Roles, Translations, Guided Setup | [Instance Configurations](/hinglish/admin/instance-config/) |
-| **Users & Permissions** | Permission Profiles, User Management, Assignment Groups, Auth & Security, Privacy & Consent | [Users & Permissions](/hinglish/admin/users-permissions/) |
-| **Mail Settings** | Email Sending, Mail Collectors, Mail Blacklists, Notification Rules | [Mail & Notifications](/hinglish/admin/mail-notifications/) |
-| **Customization** | Incident Management, Problem Management, Change Management, Custom Fields, KB Access Control | [Customization](/hinglish/admin/customization/) |
-| **Templates & Forms** | Service Category, Incident/Problem/Change/Solution/Task/Announcement/Asset templates, Form Rules | [Templates & Forms](/hinglish/admin/templates-forms/) |
-| **Self-Service Portal** | Portal Branding, Announcements | [Templates & Forms](/hinglish/admin/templates-forms/#self-service-portal-settings) |
-| **Automation** | Business Rules, SLA & OLA, Status Workflows, Scheduled Tasks, Recurring Tickets, Closure Rules, Delegation, Workflows, Conflict Detection | [Automation](/hinglish/admin/automation/) · [SLA & OLA](/hinglish/admin/sla-ola/) |
-| **Assets & CMDB** | Asset Configuration, CI Classes, Relationship Types | [Customization](/hinglish/admin/customization/#assets--cmdb-settings) |
-| **Probes & Discovery** | IP Networks, Discovery Rules, Agent Management, Opsore Desk settings | [Discovery & Agents](/hinglish/assets-cmdb/discovery-agents/) |
-| **User Survey** | Survey Settings, Define Survey, Survey Preview, Survey Results | [Customization](/hinglish/admin/customization/#user-survey) |
-| **Data Administration** | Data Retention, Audit Configuration, Export History, Import Data | [Data Administration](/hinglish/admin/data-admin/) |
-| **Integrations** | Active Directory, AI Providers, Channels, Webhooks, Events | [Integrations & AI](/hinglish/admin/integrations-ai/) |
-| **Logs & Diagnostics** | Dead-Letter Queue, Delivery Trace, Notification DLQ, Storm Breaker, Field-level Permissions | [Data Administration](/hinglish/admin/data-admin/#logs--diagnostics) |
+| **Instance Configurations** | Tenant Identity & Branding, System Customization, Sites & Locations, Business Calendar, Departments, Categories, Organization Roles, Translations, Guided Setup | [Instance Configurations](/docs/product-documentation/hinglish/admin/instance-config/) |
+| **Users & Permissions** | Permission Profiles, User Management, Assignment Groups, Auth & Security, Privacy & Consent | [Users & Permissions](/docs/product-documentation/hinglish/admin/users-permissions/) |
+| **Mail Settings** | Email Sending, Mail Collectors, Mail Blacklists, Notification Rules | [Mail & Notifications](/docs/product-documentation/hinglish/admin/mail-notifications/) |
+| **Customization** | Incident Management, Problem Management, Change Management, Custom Fields, KB Access Control | [Customization](/docs/product-documentation/hinglish/admin/customization/) |
+| **Templates & Forms** | Service Category, Incident/Problem/Change/Solution/Task/Announcement/Asset templates, Form Rules | [Templates & Forms](/docs/product-documentation/hinglish/admin/templates-forms/) |
+| **Self-Service Portal** | Portal Branding, Announcements | [Templates & Forms](/docs/product-documentation/hinglish/admin/templates-forms/#self-service-portal-settings) |
+| **Automation** | Business Rules, SLA & OLA, Status Workflows, Scheduled Tasks, Recurring Tickets, Closure Rules, Delegation, Workflows, Conflict Detection | [Automation](/docs/product-documentation/hinglish/admin/automation/) · [SLA & OLA](/docs/product-documentation/hinglish/admin/sla-ola/) |
+| **Assets & CMDB** | Asset Configuration, CI Classes, Relationship Types | [Customization](/docs/product-documentation/hinglish/admin/customization/#assets--cmdb-settings) |
+| **Probes & Discovery** | IP Networks, Discovery Rules, Agent Management, Opsore Desk settings | [Discovery & Agents](/docs/product-documentation/hinglish/assets-cmdb/discovery-agents/) |
+| **User Survey** | Survey Settings, Define Survey, Survey Preview, Survey Results | [Customization](/docs/product-documentation/hinglish/admin/customization/#user-survey) |
+| **Data Administration** | Data Retention, Audit Configuration, Export History, Import Data | [Data Administration](/docs/product-documentation/hinglish/admin/data-admin/) |
+| **Integrations** | Active Directory, AI Providers, Channels, Webhooks, Events | [Integrations & AI](/docs/product-documentation/hinglish/admin/integrations-ai/) |
+| **Logs & Diagnostics** | Dead-Letter Queue, Delivery Trace, Notification DLQ, Storm Breaker, Field-level Permissions | [Data Administration](/docs/product-documentation/hinglish/admin/data-admin/#logs--diagnostics) |
 
 ## Admin pages ka layout
 

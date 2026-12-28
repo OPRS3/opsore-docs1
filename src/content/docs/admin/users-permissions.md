@@ -19,7 +19,7 @@ Create, edit and manage user accounts. There are two kinds of user:
 **Export** downloads the user list.
 
 :::tip
-To bring in many users at once, use [Active Directory sync](/admin/integrations-ai/#active-directory) or [Import Data](/admin/data-admin/#import-data).
+To bring in many users at once, use [Active Directory sync](/docs/product-documentation/admin/integrations-ai/#active-directory) or [Import Data](/docs/product-documentation/admin/data-admin/#import-data).
 :::
 
 ## Permission Profiles
@@ -99,4 +99,4 @@ These are two different things — don't mix them up:
 | --- | --- | --- |
 | **What it says** | Position — Department Head, Site Manager… | Access — what they can see and do |
 | **Where it is used** | Approvals | Throughout the app |
-| **Where it is set** | [Instance Configurations](/admin/instance-config/#organization-roles) | Users & Permissions |
+| **Where it is set** | [Instance Configurations](/docs/product-documentation/admin/instance-config/#organization-roles) | Users & Permissions |

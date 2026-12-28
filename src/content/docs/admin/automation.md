@@ -9,7 +9,7 @@ Automation means less manual work — rules, life cycles, schedules, closure, de
 
 **Where to find it:** `Admin Center → Automation`
 
-SLAs have their own page: [SLA & OLA](/admin/sla-ola/)
+SLAs have their own page: [SLA & OLA](/docs/product-documentation/admin/sla-ola/)
 
 ## Business Rules
 

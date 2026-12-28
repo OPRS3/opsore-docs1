@@ -64,7 +64,7 @@ Priority seedha set karne ki koshish mat kijiye. Sahi **urgency** aur **impact**
 ### 3. Classification
 
 - **Type** — Incident ya Service Request.
-- **Category** — admin ke banaye [category tree](/hinglish/admin/instance-config/#categories) se.
+- **Category** — admin ke banaye [category tree](/docs/product-documentation/hinglish/admin/instance-config/#categories) se.
 
 ### 4. Related Information
 
@@ -73,7 +73,7 @@ Priority seedha set karne ki koshish mat kijiye. Sahi **urgency** aur **impact**
 - **Short description** `*` aur **Description** `*` — mandatory.
 - **Attach files** — drag & drop ya browse.
 
-Upar **Use template…** se pre-filled [incident template](/hinglish/admin/templates-forms/) chun sakte hain. Sab bharne ke baad **Create Ticket**.
+Upar **Use template…** se pre-filled [incident template](/docs/product-documentation/hinglish/admin/templates-forms/) chun sakte hain. Sab bharne ke baad **Create Ticket**.
 
 ### AI help
 
@@ -130,9 +130,9 @@ Neeche **Documents** section mein files **Upload** ya **Link** kar sakte hain.
 
 Statuses: **Open → In Progress → Pending → Resolved → Closed** (aur **Cancelled**).
 
-- Kaun sa status kis status mein ja sakta hai, yeh admin [Status Workflows](/hinglish/admin/automation/#status-workflows) mein tay karta hai.
+- Kaun sa status kis status mein ja sakta hai, yeh admin [Status Workflows](/docs/product-documentation/hinglish/admin/automation/#status-workflows) mein tay karta hai.
 - **Pending** karte waqt reason dena hota hai (jaise *Awaiting customer response*).
-- **Resolve** karte waqt kya-kya zaroori hai (solution, tasks complete, wagairah) — yeh [Closure Rules](/hinglish/admin/automation/#closure-rules) se aata hai.
+- **Resolve** karte waqt kya-kya zaroori hai (solution, tasks complete, wagairah) — yeh [Closure Rules](/docs/product-documentation/hinglish/admin/automation/#closure-rules) se aata hai.
 
 :::caution
 Agar koi status change reject ho raha hai, to iska matlab admin ne woh transition band kiya hai ya closure rule ka koi required field khaali hai.

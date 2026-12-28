@@ -58,5 +58,5 @@ Search the Knowledge Base once before creating a ticket — many common issues (
 
 ## For admins
 
-- Which services appear on the portal: [Service Category](/admin/templates-forms/#service-category)
-- Portal look and announcements: [Self-Service Portal settings](/admin/templates-forms/#self-service-portal-settings)
+- Which services appear on the portal: [Service Category](/docs/product-documentation/admin/templates-forms/#service-category)
+- Portal look and announcements: [Self-Service Portal settings](/docs/product-documentation/admin/templates-forms/#self-service-portal-settings)

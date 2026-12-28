@@ -88,7 +88,7 @@ Tree chhota rakhein. Bahut zyada categories hongi to log galat chunenge ya sab "
 Kaun **CEO, Site Manager, Department Head** ya **Reporting Manager** hai.
 
 :::note
-Yeh **positions approvals ke liye** hain, permissions ke liye nahi. Jaise workflow mein "Department Head approval" step ho to Opsore yahin se dekhta hai approver kaun hai. Kaun kya dekh/kar sakta hai, woh [Permission Profiles](/hinglish/admin/users-permissions/#permission-profiles) se tay hota hai.
+Yeh **positions approvals ke liye** hain, permissions ke liye nahi. Jaise workflow mein "Department Head approval" step ho to Opsore yahin se dekhta hai approver kaun hai. Kaun kya dekh/kar sakta hai, woh [Permission Profiles](/docs/product-documentation/hinglish/admin/users-permissions/#permission-profiles) se tay hota hai.
 :::
 
 ## Translations
@@ -97,4 +97,4 @@ UI translations aur language packs — interface ko doosri bhasha mein dikhane k
 
 ## Guided Setup
 
-Go-live checklist. Poori guide: [Guided Setup](/hinglish/getting-started/guided-setup/)
+Go-live checklist. Poori guide: [Guided Setup](/docs/product-documentation/hinglish/getting-started/guided-setup/)

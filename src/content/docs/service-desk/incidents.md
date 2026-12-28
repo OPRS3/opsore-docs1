@@ -64,7 +64,7 @@ Don't try to set priority directly. Pick the right **urgency** and **impact** �
 ### 3. Classification
 
 - **Type** — Incident or Service Request.
-- **Category** — from the [category tree](/admin/instance-config/#categories) built by your admin.
+- **Category** — from the [category tree](/docs/product-documentation/admin/instance-config/#categories) built by your admin.
 
 ### 4. Related Information
 
@@ -73,7 +73,7 @@ Don't try to set priority directly. Pick the right **urgency** and **impact** �
 - **Short description** `*` and **Description** `*` — mandatory.
 - **Attach files** — drag & drop or browse.
 
-**Use template…** at the top lets you pick a pre-filled [incident template](/admin/templates-forms/). When everything is filled in, click **Create Ticket**.
+**Use template…** at the top lets you pick a pre-filled [incident template](/docs/product-documentation/admin/templates-forms/). When everything is filled in, click **Create Ticket**.
 
 ### AI help
 
@@ -130,9 +130,9 @@ In the **Documents** section below you can **Upload** or **Link** files.
 
 Statuses: **Open → In Progress → Pending → Resolved → Closed** (and **Cancelled**).
 
-- Which status can move to which is decided by the admin in [Status Workflows](/admin/automation/#status-workflows).
+- Which status can move to which is decided by the admin in [Status Workflows](/docs/product-documentation/admin/automation/#status-workflows).
 - Moving to **Pending** needs a reason (such as *Awaiting customer response*).
-- What is needed to **resolve** (a solution, completed tasks and so on) comes from the [Closure Rules](/admin/automation/#closure-rules).
+- What is needed to **resolve** (a solution, completed tasks and so on) comes from the [Closure Rules](/docs/product-documentation/admin/automation/#closure-rules).
 
 :::caution
 If a status change is rejected, the admin has switched that transition off, or a field required by a closure rule is empty.

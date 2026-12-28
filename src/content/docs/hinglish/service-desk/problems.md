@@ -65,7 +65,7 @@ Saath mein **Insights & Recommended Actions** panel suggestions deta hai.
 Known Error (KEDB) publish karne se pehle ek **validated workaround** zaroori hai. Shuru mein khaali chhod sakte hain, par publish ke time bharna padega.
 :::
 
-Attachments problem **save hone ke baad** upload hote hain. Upar **Select Template** se pre-filled [problem template](/hinglish/admin/templates-forms/) le sakte hain.
+Attachments problem **save hone ke baad** upload hote hain. Upar **Select Template** se pre-filled [problem template](/docs/product-documentation/hinglish/admin/templates-forms/) le sakte hain.
 
 ## Root Cause Analysis (RCA)
 
@@ -75,7 +75,7 @@ Opsore teen RCA methods support karta hai:
 - **Fishbone** — causes ko categories mein baantna.
 - **Fault Tree** — failure se ulta chalkar causes ka tree banana.
 
-Default method admin [Problem Management settings](/hinglish/admin/customization/#problem-management) mein set karta hai.
+Default method admin [Problem Management settings](/docs/product-documentation/hinglish/admin/customization/#problem-management) mein set karta hai.
 
 ## Known Errors (KEDB)
 
@@ -86,4 +86,4 @@ Jab root cause pata chal jaye aur workaround validated ho, to problem ko **Known
 
 ## Problem se Change
 
-Agar permanent fix ke liye infrastructure mein badlav chahiye, to problem se ek **change request** link hoti hai (title mein `[Fix for PRB…]` jaisa reference dikhta hai). Dekhein: [Changes](/hinglish/service-desk/changes/).
+Agar permanent fix ke liye infrastructure mein badlav chahiye, to problem se ek **change request** link hoti hai (title mein `[Fix for PRB…]` jaisa reference dikhta hai). Dekhein: [Changes](/docs/product-documentation/hinglish/service-desk/changes/).

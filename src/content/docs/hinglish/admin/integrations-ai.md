@@ -49,17 +49,17 @@ Active provider in features ko chalata hai:
 | **Sentiment Analysis** | User ki frustration pehchanta hai. |
 | **Smart Routing** | AI-assisted assignment. |
 
-Users ko yeh features ticket form (*Enhance with AI*, *AI Assistant*) aur ticket detail (*AI Response, Summarize, Suggest Fix*) mein dikhte hain. Dekhein: [Incidents](/hinglish/service-desk/incidents/#ai-help).
+Users ko yeh features ticket form (*Enhance with AI*, *AI Assistant*) aur ticket detail (*AI Response, Summarize, Suggest Fix*) mein dikhte hain. Dekhein: [Incidents](/docs/product-documentation/hinglish/service-desk/incidents/#ai-help).
 
 :::note
-AI features ke liye [Modules](/hinglish/admin/modules/) mein **AI Intelligence** module on hona chahiye. AI ke suggestions ko hamesha ek baar padh kar hi bhejein.
+AI features ke liye [Modules](/docs/product-documentation/hinglish/admin/modules/) mein **AI Intelligence** module on hona chahiye. AI ke suggestions ko hamesha ek baar padh kar hi bhejein.
 :::
 
 ## Channels
 
 Email ke alawa notifications ke channels: **Slack, Teams, SMS, push** aur **PagerDuty**.
 
-Channel set karne ke baad use [Notification Rules](/hinglish/admin/mail-notifications/#notification-rules) ki grid mein tick karna hota hai.
+Channel set karne ke baad use [Notification Rules](/docs/product-documentation/hinglish/admin/mail-notifications/#notification-rules) ki grid mein tick karna hota hai.
 
 ## Webhooks
 

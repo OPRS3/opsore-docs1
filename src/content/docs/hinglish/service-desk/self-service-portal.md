@@ -58,5 +58,5 @@ Ticket banane se pehle Knowledge Base mein ek baar search kar lein — kai commo
 
 ## Admins ke liye
 
-- Portal par kaun si services dikhengi: [Service Category](/hinglish/admin/templates-forms/#service-category)
-- Portal ka look aur announcements: [Self-Service Portal settings](/hinglish/admin/templates-forms/#self-service-portal-settings)
+- Portal par kaun si services dikhengi: [Service Category](/docs/product-documentation/hinglish/admin/templates-forms/#service-category)
+- Portal ka look aur announcements: [Self-Service Portal settings](/docs/product-documentation/hinglish/admin/templates-forms/#self-service-portal-settings)

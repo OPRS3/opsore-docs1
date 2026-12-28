@@ -18,7 +18,7 @@ Every policy has:
 - **Criteria** — extra conditions (such as *Site is Head Office*).
 - **Response target** — how soon the first response is due.
 - **Resolution target** — how soon the full fix is due.
-- **Business hours** — the [business calendar](/admin/instance-config/#business-calendar) the timer runs on.
+- **Business hours** — the [business calendar](/docs/product-documentation/admin/instance-config/#business-calendar) the timer runs on.
 - **Escalation levels** — what happens as time runs out.
 
 ### Example policies
@@ -81,7 +81,7 @@ If new tickets still get the old policy after you change one, press **Clear poli
 
 - The **SLA block** and **SLA tab** on every ticket's detail page.
 - The **SLA Compliance** column in the Incidents list.
-- The [SLA Dashboard](/service-desk/sla-dashboard/) — compliance for the whole team.
+- The [SLA Dashboard](/docs/product-documentation/service-desk/sla-dashboard/) — compliance for the whole team.
 
 ## Common mistakes
 

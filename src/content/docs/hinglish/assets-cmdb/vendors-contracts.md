@@ -54,7 +54,7 @@ Ready-made views: *All vendors, Active, Inactive, With active contracts, No cont
 **License · AMC · Support · Lease · Warranty · Hosting · Consulting · Underpinning (UC) · NDA · Other**
 
 :::note
-**Underpinning Contract (UC)** woh agreement hai jo aap external vendor ke saath karte hain taaki aap apne users ko diya SLA poora kar sakein. Internal teams ke beech ka agreement **OLA** kehlata hai — dekhein [SLA & OLA](/hinglish/admin/sla-ola/).
+**Underpinning Contract (UC)** woh agreement hai jo aap external vendor ke saath karte hain taaki aap apne users ko diya SLA poora kar sakein. Internal teams ke beech ka agreement **OLA** kehlata hai — dekhein [SLA & OLA](/docs/product-documentation/hinglish/admin/sla-ola/).
 :::
 
 ### List ke columns

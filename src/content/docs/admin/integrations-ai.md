@@ -49,17 +49,17 @@ The active provider powers these features:
 | **Sentiment Analysis** | Detects user frustration. |
 | **Smart Routing** | AI-assisted assignment. |
 
-Users see these features on the ticket form (*Enhance with AI*, *AI Assistant*) and on the ticket detail page (*AI Response, Summarize, Suggest Fix*). See [Incidents](/service-desk/incidents/#ai-help).
+Users see these features on the ticket form (*Enhance with AI*, *AI Assistant*) and on the ticket detail page (*AI Response, Summarize, Suggest Fix*). See [Incidents](/docs/product-documentation/service-desk/incidents/#ai-help).
 
 :::note
-AI features need the **AI Intelligence** module to be on under [Modules](/admin/modules/). Always read an AI suggestion once before sending it.
+AI features need the **AI Intelligence** module to be on under [Modules](/docs/product-documentation/admin/modules/). Always read an AI suggestion once before sending it.
 :::
 
 ## Channels
 
 Notification channels besides email: **Slack, Teams, SMS, push** and **PagerDuty**.
 
-After setting up a channel, it has to be ticked in the [Notification Rules](/admin/mail-notifications/#notification-rules) grid.
+After setting up a channel, it has to be ticked in the [Notification Rules](/docs/product-documentation/admin/mail-notifications/#notification-rules) grid.
 
 ## Webhooks
 

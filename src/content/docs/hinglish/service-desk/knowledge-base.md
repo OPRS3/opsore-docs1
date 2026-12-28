@@ -48,7 +48,7 @@ List keyboard se bhi chalti hai — arrow keys se rows ke beech move karein, **S
 - **Public** — requesters ko portal par dikhta hai.
 - **Internal** — sirf support team ke liye.
 
-Kis role/audience ko kya dikhega, yeh admin [KB Access Control](/hinglish/admin/customization/#kb-access-control) mein tay karta hai.
+Kis role/audience ko kya dikhega, yeh admin [KB Access Control](/docs/product-documentation/hinglish/admin/customization/#kb-access-control) mein tay karta hai.
 
 ## Naya article
 
@@ -61,6 +61,6 @@ Kis role/audience ko kya dikhega, yeh admin [KB Access Control](/hinglish/admin/
 
 ## KB kahan-kahan dikhta hai
 
-- [Self-Service Portal](/hinglish/service-desk/self-service-portal/) par **Popular Articles** aur **Browse Knowledge Base** mein.
+- [Self-Service Portal](/docs/product-documentation/hinglish/service-desk/self-service-portal/) par **Popular Articles** aur **Browse Knowledge Base** mein.
 - Ticket par AI ke **KB Suggestions** ke roop mein.
-- [Problems](/hinglish/service-desk/problems/) ke Known Errors (KEDB) se judkar.
+- [Problems](/docs/product-documentation/hinglish/service-desk/problems/) ke Known Errors (KEDB) se judkar.

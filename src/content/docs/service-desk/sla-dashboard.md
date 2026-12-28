@@ -40,4 +40,4 @@ Narrow the scope with **"All sites · All groups"** at the top, and open more re
 3. **Is the business calendar right?** The SLA timer runs on business hours — a wrong calendar or timezone produces a wrong target.
 4. **Are the policy targets realistic?** Very short targets (such as a 10-minute resolution) will breach almost every time.
 
-SLA policies are set here: [SLA & OLA](/admin/sla-ola/)
+SLA policies are set here: [SLA & OLA](/docs/product-documentation/admin/sla-ola/)

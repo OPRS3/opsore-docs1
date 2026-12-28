@@ -34,7 +34,7 @@ Follow-up ke channels: *helpdesk, phone, email, chat*.
 
 ### Priority Matrix
 
-Sub-page **Priority Matrix** mein aap batate hain ki **urgency × impact** ke har combination par kaun si **priority** banegi. Agents priority khud nahi chunte — yahi matrix nikalti hai, aur usi priority se [SLA](/hinglish/admin/sla-ola/) lagta hai.
+Sub-page **Priority Matrix** mein aap batate hain ki **urgency × impact** ke har combination par kaun si **priority** banegi. Agents priority khud nahi chunte — yahi matrix nikalti hai, aur usi priority se [SLA](/docs/product-documentation/hinglish/admin/sla-ola/) lagta hai.
 
 ## Problem Management
 

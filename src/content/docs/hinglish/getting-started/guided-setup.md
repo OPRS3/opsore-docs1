@@ -38,13 +38,13 @@ sidebar:
 
 ## Recommended order
 
-1. **Organisation identity** set karein — naam, logo, login page. ([Instance Configurations](/hinglish/admin/instance-config/))
+1. **Organisation identity** set karein — naam, logo, login page. ([Instance Configurations](/docs/product-documentation/hinglish/admin/instance-config/))
 2. **Sites** aur **Departments** banayein (mandatory).
 3. **Business Calendar** banayein — SLA timers isi par chalte hain.
-4. **Users, groups aur permission profiles** set karein. ([Users & Permissions](/hinglish/admin/users-permissions/))
-5. **Email** — sending aur mail collector. ([Mail & Notifications](/hinglish/admin/mail-notifications/))
-6. **Categories, SLA** aur zaroori **business rules**. ([SLA & OLA](/hinglish/admin/sla-ola/), [Automation](/hinglish/admin/automation/))
-7. **Service catalog** aur portal. ([Templates & Forms](/hinglish/admin/templates-forms/))
+4. **Users, groups aur permission profiles** set karein. ([Users & Permissions](/docs/product-documentation/hinglish/admin/users-permissions/))
+5. **Email** — sending aur mail collector. ([Mail & Notifications](/docs/product-documentation/hinglish/admin/mail-notifications/))
+6. **Categories, SLA** aur zaroori **business rules**. ([SLA & OLA](/docs/product-documentation/hinglish/admin/sla-ola/), [Automation](/docs/product-documentation/hinglish/admin/automation/))
+7. **Service catalog** aur portal. ([Templates & Forms](/docs/product-documentation/hinglish/admin/templates-forms/))
 
 :::tip
 Admin Center ke upar **Health & Governance** card readiness percentage dikhata hai — isse pata chalta hai setup kitna complete hai.

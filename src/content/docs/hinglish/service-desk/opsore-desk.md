@@ -39,4 +39,4 @@ Yahan woh devices dikhte hain jin par endpoint agent installed hai. Columns:
 - Page ke upar **Technician guide** link mein step-by-step instructions hain.
 - **Settings** se (ya `Admin Center → Probes & Discovery → Opsore Desk settings`) admin rollout, session rules aur reports manage karta hai.
 
-Device list mein nahi dikh raha? Pehle us par endpoint agent deploy karna hoga: [Discovery & Agents](/hinglish/assets-cmdb/discovery-agents/)
+Device list mein nahi dikh raha? Pehle us par endpoint agent deploy karna hoga: [Discovery & Agents](/docs/product-documentation/hinglish/assets-cmdb/discovery-agents/)
