@@ -38,13 +38,13 @@ sidebar:
 
 ## Recommended order
 
-1. Set the **organisation identity** — name, logo, login page. ([Instance Configurations](/admin/instance-config/))
+1. Set the **organisation identity** — name, logo, login page. ([Instance Configurations](/docs/product-documentation/admin/instance-config/))
 2. Create **Sites** and **Departments** (mandatory).
 3. Create a **Business Calendar** — SLA timers run against it.
-4. Set up **users, groups and permission profiles**. ([Users & Permissions](/admin/users-permissions/))
-5. **Email** — sending and a mail collector. ([Mail & Notifications](/admin/mail-notifications/))
-6. **Categories, SLAs** and the essential **business rules**. ([SLA & OLA](/admin/sla-ola/), [Automation](/admin/automation/))
-7. The **service catalog** and portal. ([Templates & Forms](/admin/templates-forms/))
+4. Set up **users, groups and permission profiles**. ([Users & Permissions](/docs/product-documentation/admin/users-permissions/))
+5. **Email** — sending and a mail collector. ([Mail & Notifications](/docs/product-documentation/admin/mail-notifications/))
+6. **Categories, SLAs** and the essential **business rules**. ([SLA & OLA](/docs/product-documentation/admin/sla-ola/), [Automation](/docs/product-documentation/admin/automation/))
+7. The **service catalog** and portal. ([Templates & Forms](/docs/product-documentation/admin/templates-forms/))
 
 :::tip
 The **Health & Governance** card at the top of the Admin Center shows a readiness percentage — it tells you how complete the setup is.

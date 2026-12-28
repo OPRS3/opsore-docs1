@@ -106,4 +106,4 @@ Opsore change schedule karte waqt check karta hai:
 - **Blackout windows** — hafte ke fix time jab change allowed nahi (jaise payroll freeze).
 - **Freeze periods** — date ranges jab koi change schedule nahi ho sakta. **Emergency changes** in par nahi rukte.
 
-Settings: [Conflict Detection](/hinglish/admin/automation/#conflict-detection) · [Change Management settings](/hinglish/admin/customization/#change-management)
+Settings: [Conflict Detection](/docs/product-documentation/hinglish/admin/automation/#conflict-detection) · [Change Management settings](/docs/product-documentation/hinglish/admin/customization/#change-management)

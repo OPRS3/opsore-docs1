@@ -9,7 +9,7 @@ Automation ka matlab hai manual kaam kam karna — rules, life cycles, schedules
 
 **Kahan milega:** `Admin Center → Automation`
 
-SLA ke liye alag page hai: [SLA & OLA](/hinglish/admin/sla-ola/)
+SLA ke liye alag page hai: [SLA & OLA](/docs/product-documentation/hinglish/admin/sla-ola/)
 
 ## Business Rules
 

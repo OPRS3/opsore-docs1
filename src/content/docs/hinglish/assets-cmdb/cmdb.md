@@ -29,7 +29,7 @@ Example: *Payroll Service* (Business Service) → ek *Application* par chalti ha
 
 ### CI classes ke examples
 
-*Workstation, Server, Application, Database, Business Service, DNS Record, Backup System* wagairah. Classes admin [CI Classes](/hinglish/admin/customization/#assets--cmdb-settings) mein define karta hai.
+*Workstation, Server, Application, Database, Business Service, DNS Record, Backup System* wagairah. Classes admin [CI Classes](/docs/product-documentation/hinglish/admin/customization/#assets--cmdb-settings) mein define karta hai.
 
 ### Buttons
 
@@ -50,7 +50,7 @@ Yahan CIs ek **graph** ki tarah dikhte hain — kaun kis se juda hai. Iska use:
 - **Change planning** — change raise karne se pehle dekhna kya-kya affect hoga.
 - **Incident troubleshooting** — affected service se neeche chalkar faulty component dhundhna.
 
-Relationship ke types (jaise *runs on*, *depends on*) admin [Relationship Types](/hinglish/admin/customization/#assets--cmdb-settings) mein banata hai.
+Relationship ke types (jaise *runs on*, *depends on*) admin [Relationship Types](/docs/product-documentation/hinglish/admin/customization/#assets--cmdb-settings) mein banata hai.
 
 ## Health
 
@@ -67,4 +67,4 @@ CMDB tabhi kaam ka hai jab data sahi ho. **Environment** aur **Criticality** "No
 1. Pehle **Business Services** banayein (jo business ko dikhti hain), phir neeche ki taraf jaayein.
 2. Har CI ko sahi **class** dein — class se hi uske attributes tay hote hain.
 3. Relationships zaroor banayein — akela CI sirf ek asset record hai.
-4. Jahan ho sake [Discovery aur agents](/hinglish/assets-cmdb/discovery-agents/) se data automatic laayein.
+4. Jahan ho sake [Discovery aur agents](/docs/product-documentation/hinglish/assets-cmdb/discovery-agents/) se data automatic laayein.

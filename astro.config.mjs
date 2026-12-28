@@ -4,6 +4,10 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	// Served at https://opsore.com/docs/product-documentation/ (a Cloudflare Worker forwards that path here).
+	// Links inside src/content must start with this base too. vercel.json maps it back onto the build output.
+	site: 'https://opsore.com',
+	base: '/docs/product-documentation',
 	// Hide the Astro dev toolbar (the Menu / Inspect / Audit box at the bottom of the page).
 	devToolbar: { enabled: false },
 	integrations: [

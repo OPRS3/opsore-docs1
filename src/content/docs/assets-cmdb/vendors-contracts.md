@@ -54,7 +54,7 @@ Check the *No contacts* view regularly — if a vendor has no contact, how will 
 **License · AMC · Support · Lease · Warranty · Hosting · Consulting · Underpinning (UC) · NDA · Other**
 
 :::note
-An **Underpinning Contract (UC)** is the agreement you make with an external vendor so that you can meet the SLA you have promised your users. The agreement between internal teams is called an **OLA** — see [SLA & OLA](/admin/sla-ola/).
+An **Underpinning Contract (UC)** is the agreement you make with an external vendor so that you can meet the SLA you have promised your users. The agreement between internal teams is called an **OLA** — see [SLA & OLA](/docs/product-documentation/admin/sla-ola/).
 :::
 
 ### List columns

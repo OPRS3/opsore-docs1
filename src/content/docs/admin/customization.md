@@ -34,7 +34,7 @@ Channels used to follow up: *helpdesk, phone, email, chat*.
 
 ### Priority Matrix
 
-The **Priority Matrix** sub-page defines which **priority** results from each combination of **urgency × impact**. Agents do not choose priority themselves — this matrix derives it, and the [SLA](/admin/sla-ola/) is applied from that priority.
+The **Priority Matrix** sub-page defines which **priority** results from each combination of **urgency × impact**. Agents do not choose priority themselves — this matrix derives it, and the [SLA](/docs/product-documentation/admin/sla-ola/) is applied from that priority.
 
 ## Problem Management
 

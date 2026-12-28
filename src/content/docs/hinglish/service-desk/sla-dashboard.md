@@ -40,4 +40,4 @@ Upar **"All sites · All groups"** se scope chhota karein, aur **More reports** 
 3. **Business calendar sahi hai?** SLA timer business hours par chalta hai — galat calendar ya timezone se target galat banega.
 4. **Policy targets realistic hain?** Bahut chhote targets (jaise 10 minute resolution) lagbhag hamesha breach honge.
 
-SLA policies yahan set hoti hain: [SLA & OLA](/hinglish/admin/sla-ola/)
+SLA policies yahan set hoti hain: [SLA & OLA](/docs/product-documentation/hinglish/admin/sla-ola/)

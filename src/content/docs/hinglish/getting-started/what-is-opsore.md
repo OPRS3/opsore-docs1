@@ -24,21 +24,21 @@ Opsore ek **IT Service Management (ITSM) platform** hai. Simple shabdon mein: aa
 
 ## Kaun kya karta hai
 
-- **Requester** — ticket raise karta hai aur apni requests follow karta hai. Zyadatar kaam [Self-Service Portal](/hinglish/service-desk/self-service-portal/) se hota hai.
+- **Requester** — ticket raise karta hai aur apni requests follow karta hai. Zyadatar kaam [Self-Service Portal](/docs/product-documentation/hinglish/service-desk/self-service-portal/) se hota hai.
 - **Technician / Agent** — tickets par kaam karta hai: assign, update, resolve.
 - **Manager / Approver** — approvals deta hai (jaise change ya access request ke liye).
-- **Admin** — [Admin Center](/hinglish/admin/admin-center/) se poora platform configure karta hai.
+- **Admin** — [Admin Center](/docs/product-documentation/hinglish/admin/admin-center/) se poora platform configure karta hai.
 
 :::note
-Aapko kaun se menu aur buttons dikhenge, yeh aapke **permission profile** par depend karta hai. Agar is guide mein bataya hua koi option aapko nahi dikh raha, to apne admin se baat karein. Details: [Users & Permissions](/hinglish/admin/users-permissions/).
+Aapko kaun se menu aur buttons dikhenge, yeh aapke **permission profile** par depend karta hai. Agar is guide mein bataya hua koi option aapko nahi dikh raha, to apne admin se baat karein. Details: [Users & Permissions](/docs/product-documentation/hinglish/admin/users-permissions/).
 :::
 
 ## Modules on/off hote hain
 
-Har tenant mein saare modules on nahi hote. Admin **Admin Center → Modules** se modules chalu ya band kar sakta hai. Isliye ho sakta hai aapke Opsore mein koi module (jaise Project Management ya Risk Register) dikhe hi na. Dekhein: [Modules (Feature Toggles)](/hinglish/admin/modules/).
+Har tenant mein saare modules on nahi hote. Admin **Admin Center → Modules** se modules chalu ya band kar sakta hai. Isliye ho sakta hai aapke Opsore mein koi module (jaise Project Management ya Risk Register) dikhe hi na. Dekhein: [Modules (Feature Toggles)](/docs/product-documentation/hinglish/admin/modules/).
 
 ## Aage kya padhein
 
-1. [Interface ka tour](/hinglish/getting-started/interface-tour/) — screen par kya kahan hai.
-2. [Guided Setup](/hinglish/getting-started/guided-setup/) — naye admin ke liye go-live checklist.
-3. [Incidents](/hinglish/service-desk/incidents/) — roz ka sabse common kaam.
+1. [Interface ka tour](/docs/product-documentation/hinglish/getting-started/interface-tour/) — screen par kya kahan hai.
+2. [Guided Setup](/docs/product-documentation/hinglish/getting-started/guided-setup/) — naye admin ke liye go-live checklist.
+3. [Incidents](/docs/product-documentation/hinglish/service-desk/incidents/) — roz ka sabse common kaam.

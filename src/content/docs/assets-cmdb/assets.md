@@ -16,7 +16,7 @@ Tabs at the top: **All Assets · IT Assets · Non-IT Assets**
 Each asset shows its name, **asset tag** (such as `AST-00009`), status (**Active**, **Retired** …), the user it is assigned to, the **site** it is at, and the days left on warranty or expiry (such as *54d left*).
 
 :::note
-Devices discovered by the endpoint agent get a tag with a different prefix (such as `AGT-…`). The tag format is set by the admin in [System Customization](/admin/instance-config/#system-customization).
+Devices discovered by the endpoint agent get a tag with a different prefix (such as `AGT-…`). The tag format is set by the admin in [System Customization](/docs/product-documentation/admin/instance-config/#system-customization).
 :::
 
 ### Toolbar
@@ -47,13 +47,13 @@ Besides assets there are specialised registers:
 ## Adding a new asset
 
 1. Click **Add Asset**.
-2. Optionally pick an [asset template](/admin/templates-forms/) — common fields are filled in for you.
+2. Optionally pick an [asset template](/docs/product-documentation/admin/templates-forms/) — common fields are filled in for you.
 3. Fill in the key details: name, type, status, site, assigned user, serial number, purchase and warranty details.
 4. Save. The asset gets its tag automatically.
 
 ## Bulk import
 
-To bring in many assets at once, use **Import**, or the admin's [Import Data](/admin/data-admin/#import-data) wizard (CSV, Excel or JSON).
+To bring in many assets at once, use **Import**, or the admin's [Import Data](/docs/product-documentation/admin/data-admin/#import-data) wizard (CSV, Excel or JSON).
 
 :::tip
 Check for duplicate serial numbers before importing — the same serial appearing twice can muddle the records.
@@ -67,5 +67,5 @@ The **Asset activity** table at the bottom of the page lists all audit-log entri
 
 - **Tickets** — link an asset under *Related assets and CIs* when creating an incident.
 - **Changes** — *Affected CIs / assets* drives collision detection.
-- **Contracts** — which assets a contract covers. ([Vendors & Contracts](/assets-cmdb/vendors-contracts/))
-- **CMDB** — an asset appears in relationships as a Configuration Item. ([CMDB](/assets-cmdb/cmdb/))
+- **Contracts** — which assets a contract covers. ([Vendors & Contracts](/docs/product-documentation/assets-cmdb/vendors-contracts/))
+- **CMDB** — an asset appears in relationships as a Configuration Item. ([CMDB](/docs/product-documentation/assets-cmdb/cmdb/))

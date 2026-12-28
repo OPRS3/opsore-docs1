@@ -24,21 +24,21 @@ Opsore is an **IT Service Management (ITSM) platform**. In simple terms, it is y
 
 ## Who does what
 
-- **Requester** — raises tickets and follows their own requests. Most of this happens in the [Self-Service Portal](/service-desk/self-service-portal/).
+- **Requester** — raises tickets and follows their own requests. Most of this happens in the [Self-Service Portal](/docs/product-documentation/service-desk/self-service-portal/).
 - **Technician / Agent** — works on tickets: assign, update, resolve.
 - **Manager / Approver** — gives approvals (for example, for a change or an access request).
-- **Admin** — configures the whole platform from the [Admin Center](/admin/admin-center/).
+- **Admin** — configures the whole platform from the [Admin Center](/docs/product-documentation/admin/admin-center/).
 
 :::note
-Which menus and buttons you see depends on your **permission profile**. If an option described in this guide is not visible to you, talk to your admin. Details: [Users & Permissions](/admin/users-permissions/).
+Which menus and buttons you see depends on your **permission profile**. If an option described in this guide is not visible to you, talk to your admin. Details: [Users & Permissions](/docs/product-documentation/admin/users-permissions/).
 :::
 
 ## Modules can be switched on and off
 
-Not every module is on in every tenant. An admin can turn modules on or off from **Admin Center → Modules**. So a module (such as Project Management or Risk Register) may not appear in your Opsore at all. See [Modules (Feature Toggles)](/admin/modules/).
+Not every module is on in every tenant. An admin can turn modules on or off from **Admin Center → Modules**. So a module (such as Project Management or Risk Register) may not appear in your Opsore at all. See [Modules (Feature Toggles)](/docs/product-documentation/admin/modules/).
 
 ## What to read next
 
-1. [A tour of the interface](/getting-started/interface-tour/) — what is where on the screen.
-2. [Guided Setup](/getting-started/guided-setup/) — the go-live checklist for new admins.
-3. [Incidents](/service-desk/incidents/) — the most common day-to-day work.
+1. [A tour of the interface](/docs/product-documentation/getting-started/interface-tour/) — what is where on the screen.
+2. [Guided Setup](/docs/product-documentation/getting-started/guided-setup/) — the go-live checklist for new admins.
+3. [Incidents](/docs/product-documentation/service-desk/incidents/) — the most common day-to-day work.

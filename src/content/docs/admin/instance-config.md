@@ -88,7 +88,7 @@ Keep the tree small. With too many categories people pick the wrong one or put e
 Who is the **CEO, Site Manager, Department Head** or **Reporting Manager**.
 
 :::note
-These are **positions for approvals**, not permissions. For example, when a workflow has a "Department Head approval" step, this is where Opsore looks up who the approver is. Who can see or do what is decided by [Permission Profiles](/admin/users-permissions/#permission-profiles).
+These are **positions for approvals**, not permissions. For example, when a workflow has a "Department Head approval" step, this is where Opsore looks up who the approver is. Who can see or do what is decided by [Permission Profiles](/docs/product-documentation/admin/users-permissions/#permission-profiles).
 :::
 
 ## Translations
@@ -97,4 +97,4 @@ UI translations and language packs — to show the interface in another language
 
 ## Guided Setup
 
-The go-live checklist. Full guide: [Guided Setup](/getting-started/guided-setup/)
+The go-live checklist. Full guide: [Guided Setup](/docs/product-documentation/getting-started/guided-setup/)

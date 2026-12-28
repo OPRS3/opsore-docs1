@@ -16,7 +16,7 @@ Haath se har device ka record banana mushkil hai. Opsore do tareeke deta hai jis
 - hardware aur software **inventory** collect karta hai,
 - **remote commands** chala sakta hai,
 - software deployment aur **compliance monitoring** mein madad karta hai,
-- [Opsore Desk](/hinglish/service-desk/opsore-desk/) remote sessions ko enable karta hai.
+- [Opsore Desk](/docs/product-documentation/hinglish/service-desk/opsore-desk/) remote sessions ko enable karta hai.
 
 ### Agent Management page
 

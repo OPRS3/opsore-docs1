@@ -64,7 +64,7 @@ Requester ke liye ticket events ke examples:
 
 **Reset to defaults** se grid wapas default par aa jati hai.
 
-SMS column kaam karne ke liye pehle SMS channel set karna hota hai: [Channels](/hinglish/admin/integrations-ai/#channels).
+SMS column kaam karne ke liye pehle SMS channel set karna hota hai: [Channels](/docs/product-documentation/hinglish/admin/integrations-ai/#channels).
 
 ### Notification ke sub-pages
 

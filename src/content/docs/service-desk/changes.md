@@ -106,4 +106,4 @@ When a change is scheduled, Opsore checks:
 - **Blackout windows** — fixed weekly times when changes are not allowed (such as a payroll freeze).
 - **Freeze periods** — date ranges in which no change may be scheduled. **Emergency changes** are not stopped by these.
 
-Settings: [Conflict Detection](/admin/automation/#conflict-detection) · [Change Management settings](/admin/customization/#change-management)
+Settings: [Conflict Detection](/docs/product-documentation/admin/automation/#conflict-detection) · [Change Management settings](/docs/product-documentation/admin/customization/#change-management)

@@ -69,12 +69,12 @@ Self-service portal ka experience — **department ke hisaab se** alag configura
 
 ### Announcements
 
-Requesters aur agents ke liye announcements — jaise planned maintenance ya outage notice. Yeh [portal ke home page](/hinglish/service-desk/self-service-portal/) par *Announcements* section mein dikhte hain.
+Requesters aur agents ke liye announcements — jaise planned maintenance ya outage notice. Yeh [portal ke home page](/docs/product-documentation/hinglish/service-desk/self-service-portal/) par *Announcements* section mein dikhte hain.
 
 ## Service catalog banane ka flow
 
 1. **Service Category** banayein (jaise *Hardware*).
 2. Usme **catalog items** add karein (jaise *New Laptop Request*) — *Customize Catalog* se.
-3. Item ke liye **workflow** banayein — approvals aur fulfillment tasks. ([Workflows](/hinglish/admin/automation/#workflows))
+3. Item ke liye **workflow** banayein — approvals aur fulfillment tasks. ([Workflows](/docs/product-documentation/hinglish/admin/automation/#workflows))
 4. Zaroorat ho to **Form Rules** lagayein.
 5. Portal par requester ban kar test karein.

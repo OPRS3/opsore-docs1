@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/", "destination": "/docs/product-documentation/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/docs/product-documentation", "destination": "/index.html" },
+    { "source": "/docs/product-documentation/:path*", "destination": "/:path*" }
+  ]
+}

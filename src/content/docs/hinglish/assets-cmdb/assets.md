@@ -16,7 +16,7 @@ Upar tabs: **All Assets · IT Assets · Non-IT Assets**
 Har asset par dikhta hai: naam, **asset tag** (jaise `AST-00009`), status (**Active**, **Retired** …), kis user ko assigned hai, kis **site** par hai, aur warranty/expiry ke din (jaise *54d left*).
 
 :::note
-Endpoint agent se discover hue devices ka tag alag prefix se aata hai (jaise `AGT-…`). Tag ka format admin [System Customization](/hinglish/admin/instance-config/#system-customization) mein set karta hai.
+Endpoint agent se discover hue devices ka tag alag prefix se aata hai (jaise `AGT-…`). Tag ka format admin [System Customization](/docs/product-documentation/hinglish/admin/instance-config/#system-customization) mein set karta hai.
 :::
 
 ### Toolbar
@@ -47,13 +47,13 @@ Assets ke alawa specialised registers bhi hain:
 ## Naya asset add karna
 
 1. **Add Asset** par click karein.
-2. Chahein to [asset template](/hinglish/admin/templates-forms/) chunein — common fields pehle se bhar jayenge.
+2. Chahein to [asset template](/docs/product-documentation/hinglish/admin/templates-forms/) chunein — common fields pehle se bhar jayenge.
 3. Zaroori details bharein: naam, type, status, site, assigned user, serial number, purchase/warranty details.
 4. Save karein. Asset ko tag apne aap mil jata hai.
 
 ## Bulk import
 
-Bahut saare assets ek saath laane ke liye **Import** use karein, ya admin ka [Import Data](/hinglish/admin/data-admin/#import-data) wizard (CSV, Excel ya JSON).
+Bahut saare assets ek saath laane ke liye **Import** use karein, ya admin ka [Import Data](/docs/product-documentation/hinglish/admin/data-admin/#import-data) wizard (CSV, Excel ya JSON).
 
 :::tip
 Import se pehle duplicate serial numbers check kar lein — ek hi serial do baar aane par records gadbad ho sakte hain.
@@ -67,5 +67,5 @@ Page ke neeche **Asset activity** table mein assets par hue saare audit-log entr
 
 - **Tickets** — incident banate waqt *Related assets and CIs* mein asset link karein.
 - **Changes** — *Affected CIs / assets* se collision detection chalti hai.
-- **Contracts** — contract kin assets ko cover karta hai. ([Vendors & Contracts](/hinglish/assets-cmdb/vendors-contracts/))
-- **CMDB** — asset ek Configuration Item ke roop mein relationships mein dikhta hai. ([CMDB](/hinglish/assets-cmdb/cmdb/))
+- **Contracts** — contract kin assets ko cover karta hai. ([Vendors & Contracts](/docs/product-documentation/hinglish/assets-cmdb/vendors-contracts/))
+- **CMDB** — asset ek Configuration Item ke roop mein relationships mein dikhta hai. ([CMDB](/docs/product-documentation/hinglish/assets-cmdb/cmdb/))

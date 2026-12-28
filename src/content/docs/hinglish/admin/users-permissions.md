@@ -19,7 +19,7 @@ User accounts banana, edit karna aur manage karna. Do tarah ke users hote hain:
 **Export** se user list download kar sakte hain.
 
 :::tip
-Bahut saare users ek saath laane ke liye [Active Directory sync](/hinglish/admin/integrations-ai/#active-directory) ya [Import Data](/hinglish/admin/data-admin/#import-data) use karein.
+Bahut saare users ek saath laane ke liye [Active Directory sync](/docs/product-documentation/hinglish/admin/integrations-ai/#active-directory) ya [Import Data](/docs/product-documentation/hinglish/admin/data-admin/#import-data) use karein.
 :::
 
 ## Permission Profiles
@@ -99,4 +99,4 @@ Yeh do alag cheezein hain — confuse mat hoiye:
 | --- | --- | --- |
 | **Kya batata hai** | Position — Department Head, Site Manager… | Access — kya dekh/kar sakta hai |
 | **Kahan use hota hai** | Approvals | Poore app mein |
-| **Kahan set hota hai** | [Instance Configurations](/hinglish/admin/instance-config/#organization-roles) | Users & Permissions |
+| **Kahan set hota hai** | [Instance Configurations](/docs/product-documentation/hinglish/admin/instance-config/#organization-roles) | Users & Permissions |

@@ -48,7 +48,7 @@ The **Stale** and **Due soon** counts show which articles are getting old or are
 - **Public** — visible to requesters on the portal.
 - **Internal** — for the support team only.
 
-Which role or audience sees what is decided by the admin in [KB Access Control](/admin/customization/#kb-access-control).
+Which role or audience sees what is decided by the admin in [KB Access Control](/docs/product-documentation/admin/customization/#kb-access-control).
 
 ## New article
 
@@ -61,6 +61,6 @@ The **Analytics** button shows which articles are read the most and how helpful 
 
 ## Where the KB shows up
 
-- On the [Self-Service Portal](/service-desk/self-service-portal/), in **Popular Articles** and **Browse Knowledge Base**.
+- On the [Self-Service Portal](/docs/product-documentation/service-desk/self-service-portal/), in **Popular Articles** and **Browse Knowledge Base**.
 - On tickets, as AI **KB Suggestions**.
-- Linked to Known Errors (KEDB) from [Problems](/service-desk/problems/).
+- Linked to Known Errors (KEDB) from [Problems](/docs/product-documentation/service-desk/problems/).

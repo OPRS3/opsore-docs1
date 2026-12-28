@@ -29,7 +29,7 @@ Example: *Payroll Service* (a Business Service) → runs on an *Application* →
 
 ### Examples of CI classes
 
-*Workstation, Server, Application, Database, Business Service, DNS Record, Backup System* and so on. Classes are defined by the admin in [CI Classes](/admin/customization/#assets--cmdb-settings).
+*Workstation, Server, Application, Database, Business Service, DNS Record, Backup System* and so on. Classes are defined by the admin in [CI Classes](/docs/product-documentation/admin/customization/#assets--cmdb-settings).
 
 ### Buttons
 
@@ -50,7 +50,7 @@ Here CIs are shown as a **graph** — what is connected to what. It is used for:
 - **Change planning** — seeing what will be affected before raising a change.
 - **Incident troubleshooting** — walking down from the affected service to find the faulty component.
 
-Relationship types (such as *runs on*, *depends on*) are created by the admin in [Relationship Types](/admin/customization/#assets--cmdb-settings).
+Relationship types (such as *runs on*, *depends on*) are created by the admin in [Relationship Types](/docs/product-documentation/admin/customization/#assets--cmdb-settings).
 
 ## Health
 
@@ -67,4 +67,4 @@ A CMDB is only useful when the data is right. Don't leave **Environment** and **
 1. Create the **Business Services** first (what the business sees), then work downwards.
 2. Give every CI the right **class** — the class decides its attributes.
 3. Do create relationships — a CI on its own is just an asset record.
-4. Wherever you can, bring data in automatically with [Discovery and agents](/assets-cmdb/discovery-agents/).
+4. Wherever you can, bring data in automatically with [Discovery and agents](/docs/product-documentation/assets-cmdb/discovery-agents/).
