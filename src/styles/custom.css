@@ -101,3 +101,19 @@
 		0 1px 2px rgba(0, 5, 61, 0.06),
 		0 6px 18px rgba(0, 5, 61, 0.1);
 }
+
+/* The hero is shorter on phones, so the gradient fades sooner to keep the text after it readable. */
+@media (max-width: 49.99rem) {
+	[data-has-hero] body {
+		background-image: linear-gradient(
+			180deg,
+			var(--opsore-navy) 0,
+			var(--opsore-navy) 4rem,
+			#0a1a7a 13rem,
+			var(--opsore-blue) 23rem,
+			var(--opsore-fade-1) 33rem,
+			var(--opsore-fade-2) 44rem,
+			var(--sl-color-bg) 60rem
+		);
+	}
+}

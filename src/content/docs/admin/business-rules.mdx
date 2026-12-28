@@ -1,0 +1,112 @@
+---
+title: Business Rules engine
+description: How business rules work — triggers, conditions, actions, running order, and examples you can copy.
+sidebar:
+  order: 9
+---
+
+import AnnotatedScreenshot from '../../../components/AnnotatedScreenshot.astro';
+
+The **Business Rules engine** does routine ticket work for you. It can **assign, categorise, prioritise** and **route** records without anyone touching them.
+
+**Where to find it:** `Admin Center → Automation → Business Rules`
+
+## How a rule works
+
+Every rule has the same three parts:
+
+1. **When** — an event happens, such as a ticket being created.
+2. **If** — the conditions are true, such as *Subject contains "VPN"*.
+3. **Then** — the actions run, such as *set Category to Network*.
+
+## Creating a rule
+
+Click **Add rule**. Everything is on one form.
+
+<AnnotatedScreenshot name="businessRule" />
+
+### When: triggers
+
+A rule can start when a ticket is:
+
+**Created · Edited · Deleted · Status changed · Assignment changed · Comment added · SLA breached · Approval decided**
+
+You can also narrow when it runs:
+
+- **Execute during** — any time, within operational hours, or outside operational hours.
+- **Sites** — leave this empty to cover every site. A record with no site never matches a rule limited to certain sites.
+
+### If: conditions
+
+Each condition has a **field**, an **operator** and a **value**. Choose **Based on criteria** for normal conditions, **Custom expression** for advanced ones, or **No condition**.
+
+:::caution
+A rule without conditions matches **every** record. Check this before you save.
+:::
+
+### Then: actions
+
+Pick an action type, such as **Set Field**, then the field and its new value. **Override existing value** decides whether the rule may replace something that is already filled in.
+
+### Options
+
+| Option | What it does |
+| --- | --- |
+| **Enable rule** | The engine skips rules that are off. |
+| **Cascade execution** | Later rules see the values this rule sets. On by default for tickets, problems and changes, and off for assets. |
+| **Stop processing** | No later rule runs once this one matches. |
+| **Only on field change** | On edits, the rule runs only if a field in its conditions has changed. |
+
+## The order rules run in
+
+Rules run by **priority number, lowest first**. A rule with priority 10 runs before one with priority 50.
+
+Leave gaps between the numbers (10, 20, 30) so that you can add a rule in between later.
+
+## Examples
+
+| Goal | When | If | Then |
+| --- | --- | --- | --- |
+| Route network tickets | Created | Category is Network | Assign the Network group |
+| Sort VPN tickets | Created | Subject contains "VPN" | Set the category |
+| Escalate late critical tickets | SLA breached | Priority is Critical | Reassign and notify |
+| Recheck a resolved ticket | Comment added | Status is Resolved | Notify the assignee |
+
+## Rule templates
+
+Click **Templates** to start from a ready-made rule. Each one is created **inactive**, so nothing changes until you have reviewed it and switched it on. Some of the templates:
+
+- Auto-assign Network tickets to a group
+- Escalate critical tickets on SLA breach
+- Round-robin assignment to a team
+- Request CAB approval on an emergency change
+- Auto-categorize VPN tickets
+- Asset warranty expiring within 30 days: notify the owner
+- Flag a ticket closed without a solution description
+
+## Other tools on the page
+
+| Button | What it does |
+| --- | --- |
+| **Simulate** | Test a rule before you make it live. |
+| **Graph** | See how the rules connect. |
+| **Export / Import** | Move rules to another tenant. |
+
+The tabs split the list into **Business Rules**, **Auto-Assignment** and **Auto-Categorization**. The **Technician Auto Assign** page holds the settings for assigning tickets to technicians automatically.
+
+## If a rule does not work
+
+1. Is the rule **enabled**?
+2. Does the **trigger** match what happened? A *Created* rule does nothing on edits.
+3. Did an earlier rule with **Stop processing** match first?
+4. Is the rule limited to a **site** that the ticket does not have?
+5. Does the list show a warning, such as **Deleted reference**? The group or category it pointed to is gone.
+
+## Rule, workflow or SLA?
+
+| Use | When you need |
+| --- | --- |
+| **Business rule** | One quick reaction to an event |
+| **[Workflow](/docs/product-documentation/admin/workflows/)** | Several steps in order, with approvals or tasks |
+| **[SLA policy](/docs/product-documentation/admin/sla-ola/)** | A deadline, and what happens as it gets close |
+| **[Form rule](/docs/product-documentation/admin/templates-forms/#form-rules)** | A change to the form while someone fills it in |

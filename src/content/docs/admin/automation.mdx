@@ -1,0 +1,144 @@
+---
+title: Automation
+description: Business rules, workflows, status workflows, closure rules, recurring tickets, delegation and conflict detection.
+sidebar:
+  order: 11
+---
+
+import AnnotatedScreenshot from '../../../components/AnnotatedScreenshot.astro';
+
+Automation means less manual work — rules, life cycles, schedules, closure, delegation, workflows and conflicts.
+
+**Where to find it:** `Admin Center → Automation`
+
+SLAs have their own page: [SLA & OLA](/docs/product-documentation/admin/sla-ola/)
+
+## Business Rules
+
+The Business Rules engine assigns, categorises, prioritises and routes records when something happens. Full guide: **[Business Rules engine](/docs/product-documentation/admin/business-rules/)**
+
+## Workflows
+
+Workflows move incidents, problems, changes and service requests through their steps, with approvals and tasks. Full guide: **[Workflows](/docs/product-documentation/admin/workflows/)**
+
+## Status Workflows
+
+This decides **which status can move to which** — separately for Incidents, Service Requests and Problems.
+
+<AnnotatedScreenshot name="statusWorkflows" />
+
+Each status has its *Allowed next statuses*. In the picture, an **Open** ticket can go to In Progress, Pending, Resolved or Cancelled, but not straight to Closed.
+
+- **Save Workflow** — save the changes.
+- **Reset to Default** — go back to the defaults.
+
+:::caution
+A transition switched off here is **rejected by the server** when an agent tries it. Keep at least one path open to a terminal status (Closed/Cancelled), or tickets will get stuck.
+:::
+
+Changes move by stage and status — that is configured under `Customization → Change Management → Stage & Status`.
+
+## Closure Rules
+
+What an Incident, Problem or Change needs before it can be **resolved and closed**.
+
+<AnnotatedScreenshot name="closureRules" />
+
+### Closing tickets
+
+- **Require a solution** — the agent describes the fix when resolving.
+- **Require all tasks completed** — every task must be done.
+- **Require satisfaction survey** — the requester is asked for a rating.
+- **Auto-close resolved tickets** — a resolved ticket nobody reopened is closed automatically after this many days. `0` = off.
+
+### Required to resolve
+
+A ticket **cannot be resolved** while a field ticked here is empty. Agents see these fields marked `*`.
+
+- **Assignment** — Group, Technician
+- **Classification** — Category, Subcategory, Item, Priority, Urgency, Impact
+- **Where** — Site, Department, Location
+- **Resolution** — Solution type
+
+## Scheduled Tasks
+
+The background jobs that keep Opsore running. Use this page to check that they are healthy, or to start one by hand.
+
+<AnnotatedScreenshot name="scheduledTasks" />
+
+Lower on the page, **Background Workers** lists every job with how often it runs, its last result and when it last ran. Many have a **Run now** button.
+
+:::tip
+Emails not going out? Check **Mail queue failures** at the top, then use **Retry failed emails**.
+:::
+
+## Recurring Tickets
+
+Incidents raised **automatically on a schedule** — such as "Server backup check" every Monday or "Patch review" every month. Create one with **New Recurring Ticket**.
+
+<AnnotatedScreenshot name="recurringForm" />
+
+### Writing the schedule
+
+The **cron expression** has five parts: `minute hour day month weekday`. A `*` means "every".
+
+| Expression | When it runs |
+| --- | --- |
+| `30 8 * * *` | Every day at 8:30 |
+| `0 10 * * 1` | Every Monday at 10:00 |
+| `0 9 1 * *` | The 1st of every month at 9:00 |
+| `0 18 * * 1-5` | Monday to Friday at 18:00 |
+
+The list shows when each schedule ran last and when it runs next. Use its switch to pause it.
+
+## Delegation
+
+When you are on leave, hand your **approvals to someone else** so that requests are not stuck until you return.
+
+<AnnotatedScreenshot name="delegation" />
+
+1. Click **New delegation**.
+2. Choose the **scope**: all approvals, or only some.
+3. Pick the **delegate**, the person who will approve for you.
+4. Set **From** and **To**. Outside these dates, approvals come to you as usual.
+5. Click **Create**.
+
+Turn on **Show ended** to see old delegations.
+
+## Conflict Detection
+
+Stops changes from clashing with each other or with freeze windows.
+
+<AnnotatedScreenshot name="conflictDetection" />
+
+### Overlapping changes
+
+- **Enable collision detection**
+- **Max concurrent changes**
+
+### Weekly blackout windows
+
+Turn on **Enforce blackout windows** and write the windows — one per line, in this format:
+
+```text
+Name|day numbers|HH:MM|HH:MM
+```
+
+Example:
+
+```text
+Payroll freeze|5|21:00|23:59
+```
+
+- Day numbers: `0` = Sunday … `6` = Saturday.
+- The start time is **inclusive** and the end time **exclusive** (`00:00|06:00` blocks 05:59, not 06:00).
+- An end time earlier than the start wraps past midnight.
+- **Blackout window timezone** — the organisation's timezone by default.
+
+### Freeze periods
+
+Date ranges in which no change may be scheduled (**From, To, Reason**).
+
+:::note
+**Emergency changes** are not stopped by freeze periods.
+:::

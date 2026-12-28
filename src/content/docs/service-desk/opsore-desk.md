@@ -2,7 +2,7 @@
 title: Opsore Desk (Remote support)
 description: For technicians — connecting remotely to a user's device.
 sidebar:
-  order: 7
+  order: 8
 ---
 
 **Opsore Desk** lets a technician start a **remote session** on a user's device — to see and fix an issue without going to their desk.

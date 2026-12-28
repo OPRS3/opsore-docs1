@@ -1,0 +1,135 @@
+---
+title: Templates, Forms & Portal
+description: The service catalog, record templates, form rules and self-service portal settings.
+sidebar:
+  order: 7
+---
+
+import AnnotatedScreenshot from '../../../components/AnnotatedScreenshot.astro';
+
+**Where to find it:** `Admin Center → Templates & Forms` and `Admin Center → Self-Service Portal`
+
+## Service Category
+
+**Service categories** group catalog items on the portal. Each category has an icon, an order and an active status.
+
+<AnnotatedScreenshot name="serviceCategory" />
+
+Examples:
+
+| Category | For |
+| --- | --- |
+| IT Support | Reporting problems and getting IT help |
+| Access Management | Accounts, passwords, application access |
+| Software | Installation and licensing of approved software |
+| Hardware | Laptops, monitors, peripherals, repairs |
+| Email | Mailboxes, distribution lists, shared calendars |
+| Employee Onboarding | Everything a new joiner needs on day one |
+
+- **New Service Category** — a new category.
+- **Customize Catalog** — manage catalog items.
+
+:::caution
+All items in an **inactive** category are hidden from requesters.
+:::
+
+## Record templates
+
+Templates make forms arrive pre-filled — this saves time and keeps data consistent.
+
+| Template | What it is |
+| --- | --- |
+| **Incident Template** | Pre-filled incident forms, with field controls. |
+| **Problem Template** | Pre-filled problem records. |
+| **Change Template** | Pre-filled changes — with roles and plans. |
+| **Solution Template** | Reusable solutions and **canned replies**. |
+| **Task Template** | Task checklists attached to records. |
+| **Announcement Template** | Reusable announcement wording. |
+| **Asset Template** | Pre-configured templates for creating assets. |
+
+Users find these templates in forms under the **Use template…** / **Select Template** dropdown.
+
+:::tip
+For a ticket that comes in every day (such as a password reset or a printer issue), create an incident template plus a solution template. The agent's work comes down to two clicks.
+:::
+
+## Incident templates
+
+An incident template fills in the form for a common issue, so agents type less and tickets reach the right team.
+
+**Where to find it:** `Admin Center → Templates & Forms → Incident Template`
+
+<AnnotatedScreenshot name="incidentTemplate" />
+
+1. Click **New Template** and give it a clear **name** and **description**. Agents see both when they choose.
+2. Pick a **workflow** if every ticket from this template should follow one.
+3. Fill in the default subject, urgency, impact, category and group.
+4. Under **Field Controls**, mark fields as **required**, **hidden** or **read-only**. A field cannot be both required and hidden.
+5. Click **Create Template**.
+
+**Example:** *Dialer / Softphone Outage*, for when agents cannot log in to the dialer. It goes to the Infrastructure group as Critical.
+
+Inactive templates do not appear in the New Incident form.
+
+## Task templates
+
+A task template is a ready-made task that agents add to a ticket, problem or change with **Add Task**.
+
+**Where to find it:** `Admin Center → Templates & Forms → Task Template`
+
+<AnnotatedScreenshot name="taskTemplate" />
+
+**Example:** a *Laptop handover check* task with 30 planned minutes, and these details: check the charger, sign in once, get the user's signature.
+
+:::tip
+To make sure that tasks are finished, turn on **Require all tasks completed** in [Closure Rules](/docs/product-documentation/admin/automation/#closure-rules).
+:::
+
+## Form Rules
+
+The **Form Rules engine** changes a form **while someone fills it in**. It can show, hide, enable, disable or require fields, change a field's options, or set a value.
+
+**Where to find it:** `Admin Center → Templates & Forms → Form Rules`
+
+First pick the module, such as *Incident*, at the top right. Then click **New Rule**.
+
+<AnnotatedScreenshot name="formRule" />
+
+| Part | What you decide |
+| --- | --- |
+| **Execute when** | The moment it runs, such as *On form load* |
+| **Applies to** | Whose forms it changes, such as *All users* |
+| **Execute on** | New forms, edit forms or both |
+| **Associated templates** | Certain templates, or **Apply to all templates** |
+| **Conditions** | When it applies. With none, the actions always run. |
+| **Actions** | What happens to the fields |
+
+**Examples**
+
+- If **Category** is *Hardware*, make **Asset** required.
+- If **Category** is *Access*, show the **Application** field.
+- When the form opens, set **Site** to *Head Office*.
+
+:::note
+**Form rule or business rule?** A form rule works on the screen, before the record is saved. A [business rule](/docs/product-documentation/admin/business-rules/) works on the server, after something has happened to the record.
+:::
+
+## Self-Service Portal settings
+
+`Admin Center → Self-Service Portal`
+
+### Portal Branding
+
+The self-service portal experience — a separate configuration can be created **per department**. Start with **New Configuration**.
+
+### Announcements
+
+Announcements for requesters and agents — such as planned maintenance or an outage notice. They appear in the *Announcements* section of the [portal home page](/docs/product-documentation/service-desk/self-service-portal/).
+
+## The flow for building a service catalog
+
+1. Create a **Service Category** (such as *Hardware*).
+2. Add **catalog items** to it (such as *New Laptop Request*) — from *Customize Catalog*.
+3. Build a **workflow** for the item — approvals and fulfillment tasks. ([Workflows](/docs/product-documentation/admin/workflows/))
+4. Apply **Form Rules** if needed.
+5. Test it on the portal as a requester.

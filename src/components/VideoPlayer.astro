@@ -1,0 +1,51 @@
+---
+// Video.js player. Use it in an .mdx page (put the file in public/videos/):
+//
+//   import VideoPlayer from '<path to>/components/VideoPlayer.astro';
+//   <VideoPlayer src="/videos/create-incident.mp4" title="How to create an incident" />
+interface Props {
+	/** A path under public/ (e.g. /videos/demo.mp4) or a full https:// address of an MP4/WebM file. */
+	src: string;
+	/** What the video shows; read out by screen readers. */
+	title: string;
+	/** Optional still image shown before playing. */
+	poster?: string;
+	/** Optional subtitles file (.vtt), in the language of the page. */
+	captions?: string;
+}
+
+const { src, title, poster, captions } = Astro.props;
+
+// Files in public/ are served under the site's base path.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (path?: string) =>
+	path?.startsWith('/') && !path.startsWith(`${base}/`) ? base + path : path;
+const lang = Astro.currentLocale ?? 'en';
+---
+
+<div class="opsore-video not-content">
+	<video-player>
+		<video-skin>
+			<video src={url(src)} poster={url(poster)} aria-label={title} playsinline preload="metadata">
+				{captions && <track kind="captions" src={url(captions)} srclang={lang} label={lang} default />}
+			</video>
+		</video-skin>
+	</video-player>
+</div>
+
+<script>
+	import '@videojs/html/video/player';
+	import '@videojs/html/video/skin';
+</script>
+
+<style>
+	.opsore-video {
+		margin-block: 1.5rem;
+	}
+
+	video-skin {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+	}
+</style>

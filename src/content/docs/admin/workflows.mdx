@@ -1,0 +1,114 @@
+---
+title: Workflows
+description: How incident, problem and change workflows move a record from start to finish, with screenshots.
+sidebar:
+  order: 10
+---
+
+import AnnotatedScreenshot from '../../../components/AnnotatedScreenshot.astro';
+
+A **workflow** is a drawing of how a record moves from start to finish: its statuses, decisions, approvals, tasks and notifications. Opsore follows the drawing for you.
+
+**Where to find it:** `Admin Center → Automation → Workflows`
+
+There are four kinds: **Service Request, Incident, Problem** and **Change**. Pick one in the list at the top.
+
+<AnnotatedScreenshot name="workflowList" />
+
+## Draft and published
+
+- Records always run the **published** version.
+- Your edits stay in a **draft** until you **publish**.
+- A record that is already running keeps the version it started on.
+
+This means you can change a live workflow safely.
+
+## Building a workflow
+
+The quickest way is to start from a template:
+
+1. Pick the record type and click **New from template**.
+2. Choose a template. The diagram and a short description appear.
+3. Check **Prerequisites**, and create any group or category marked *to set up*.
+4. Click **Import as draft**. Nothing is live yet.
+5. Open the draft and adjust it.
+6. **Publish** it.
+
+## Incident workflow
+
+An incident workflow gets a broken service working again. This is the template for normal (P3/P4) incidents:
+
+<AnnotatedScreenshot name="incidentWorkflow" />
+
+How it runs:
+
+1. The ticket opens, and its **priority** comes from urgency and impact.
+2. The workflow reads the **category** and assigns the right team.
+3. The team works on it (**In Progress**). It can go **on hold** while waiting for the user.
+4. The team **resolves** it.
+5. It **closes by itself after 3 days**, unless someone reopens it. A reopened ticket goes back to In Progress.
+
+Other templates include *Major Incident (P1)*, *VIP User Incident*, *SLA Breach Escalation*, *Pending on User*, *Security Incident / Phishing Report* and *Lost or Stolen Device*.
+
+## Problem workflow
+
+A problem workflow finds the **cause** behind repeated incidents, so that they stop.
+
+<AnnotatedScreenshot name="problemWorkflow" />
+
+How it runs:
+
+1. **3 incidents** in the same category within **30 days** raise a problem automatically, and the incidents are linked to it.
+2. The team looks for the **root cause**.
+3. **Cause found:** the problem becomes a **Known Error** and the workaround is published. A change is raised for the permanent fix. When that change closes, the problem is resolved and closed.
+4. **Cause not found:** the problem is reviewed again after a month.
+
+Other templates include *Post Major Incident RCA*, *Known Error and Workaround Publication*, *Proactive Problem (Trend Analysis)*, *Vendor-caused Problem* and *Problem Closure Verification*.
+
+## Change workflow
+
+A change workflow makes sure that a change is planned, approved and tested before it goes live. Opsore comes with two:
+
+- **General Change Workflow** — for planned changes.
+- **Emergency Change Workflow** — for urgent ones. Any one CAB member can approve it, then it goes to Implementation, Review and Close.
+
+This is the general workflow, open on the canvas:
+
+<AnnotatedScreenshot name="changeWorkflow" />
+
+The stages, in order:
+
+| Stage | What happens |
+| --- | --- |
+| **Submission** | The change is requested, and accepted or sent back for more information. |
+| **Planning** | The work is planned. |
+| **CAB Evaluation** | The Change Advisory Board approves or rejects it. A rejected change ends here. |
+| **Implementation** | The work is done. |
+| **UAT** | Users test the result. It passes or fails. |
+| **Release** | The change goes live. |
+| **Review** | The team checks how it went, then closes the change. |
+
+Templates include *Standard Change (Pre-approved)*, *Normal Change (CAB Approval)*, *Emergency Change (ECAB)*, *Major / High-risk Change*, *Monthly OS Patching* and *Firewall / Network Security Rule Change*.
+
+## Service request example
+
+A **New Laptop Request** could run like this:
+
+1. The department head approves (the CIO first for a non-standard model).
+2. The laptop is allocated from the store.
+3. If there is no stock, a purchase request is raised. The request goes **On Hold** and the SLA pauses until the laptop arrives.
+4. If the purchase is rejected or cancelled, the requester is told and the request is rejected.
+
+## Starting a workflow from a template form
+
+An [incident template](/docs/product-documentation/admin/templates-forms/#incident-templates) can name a workflow. Every incident made from that template then starts that workflow, once per record.
+
+## Other buttons
+
+- **Workflow runs** — which workflow ran on which record, and how it went. Look here first when something is stuck.
+- **Approval library** — approval steps you can reuse.
+- **Webhook credentials** — for calling other systems from a workflow.
+
+## Workflows and Status Workflows are different
+
+A **workflow** drives the record through its steps. A [Status Workflow](/docs/product-documentation/admin/automation/#status-workflows) only says which status changes are **allowed**.
