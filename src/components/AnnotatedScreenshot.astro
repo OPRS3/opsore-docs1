@@ -1,0 +1,237 @@
+---
+// A screenshot with numbered highlights and a matching list below it. Clicking the picture opens
+// it larger. In an .mdx page: <AnnotatedScreenshot name="slaDashboard" />
+import { Image } from 'astro:assets';
+import { screenshots, type Screenshot, type ScreenshotName } from './screenshots';
+
+interface Props {
+	name: ScreenshotName;
+}
+
+const { image, alt, marks }: Screenshot = screenshots[Astro.props.name];
+const x = (n: number) => `${((n / image.width) * 100).toFixed(3)}%`;
+const y = (n: number) => `${((n / image.height) * 100).toFixed(3)}%`;
+---
+
+<figure class="shot not-content">
+	<button type="button" class="shot-open" aria-label={`Enlarge screenshot: ${alt}`}>
+		<span class="shot-frame" style={`--ratio:${image.width / image.height}`}>
+			<Image src={image} {alt} widths={[480, 800, 1200, image.width]} sizes="(min-width: 72rem) 60rem, 95vw" quality={90} />
+			{
+				marks.map(({ box: [left, top, width, height], number = height < 50 ? 'left' : 'corner' }, i) => (
+					<span class="shot-box" data-n={i} style={`left:${x(left)};top:${y(top)};width:${x(width)};height:${y(height)}`}>
+						<span class={`shot-number at-${number}`}>{i + 1}</span>
+					</span>
+				))
+			}
+		</span>
+	</button>
+	<figcaption>
+		<ol>
+			{
+				marks.map(({ title, text }, i) => (
+					<li data-n={i}>
+						<span class="shot-number" aria-hidden="true">{i + 1}</span>
+						<span><strong>{title}</strong> {text}</span>
+					</li>
+				))
+			}
+		</ol>
+	</figcaption>
+</figure>
+
+<script>
+	// Listeners sit on the document because the home page tabs add and remove screenshots.
+	const target = (event: Event) => event.target as Element;
+
+	document.addEventListener('click', (event) => {
+		const button = target(event).closest('.shot-open');
+		if (!button) return;
+		const dialog = document.createElement('dialog');
+		dialog.className = 'shot-dialog';
+		dialog.setAttribute('aria-label', button.getAttribute('aria-label')!);
+		const close = document.createElement('button');
+		close.type = 'button';
+		close.className = 'shot-close';
+		close.setAttribute('aria-label', 'Close');
+		close.textContent = '×';
+		const scroller = document.createElement('div');
+		scroller.className = 'shot-scroll';
+		const frame = button.querySelector('.shot-frame')!.cloneNode(true) as HTMLElement;
+		frame.querySelector('img')!.sizes = '1568px';
+		scroller.append(frame);
+		dialog.append(close, scroller);
+		dialog.addEventListener('click', (e) => {
+			if (!target(e).closest('.shot-frame')) dialog.close();
+		});
+		dialog.addEventListener('close', () => dialog.remove());
+		document.body.append(dialog);
+		dialog.showModal();
+	});
+
+	// Pointing at a line in the list lights up its box on the picture.
+	document.addEventListener('pointerover', (event) => {
+		const item = target(event).closest<HTMLElement>('.shot li');
+		document.querySelectorAll('.shot-box.is-active').forEach((box) => box.classList.remove('is-active'));
+		item?.closest('.shot')!.querySelector(`.shot-box[data-n="${item.dataset.n}"]`)!.classList.add('is-active');
+	});
+</script>
+
+<style is:global>
+	.shot {
+		--shot-mark: #d6246e;
+		margin: 1.5rem 0;
+	}
+	.shot-open {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: zoom-in;
+		border-radius: 0.75rem;
+	}
+	.shot-open:focus-visible {
+		outline: 3px solid var(--sl-color-text-accent);
+		outline-offset: 4px;
+	}
+	.shot-frame {
+		position: relative;
+		display: block;
+		border-radius: 0.75rem;
+		background: #f7f8fd;
+		box-shadow:
+			0 0 0 1px var(--sl-color-gray-5),
+			0 10px 30px rgb(0 5 61 / 0.16);
+	}
+	.shot-frame img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: inherit;
+	}
+	.shot-box {
+		--shot-mark: #d6246e;
+		position: absolute;
+		border: 2px solid var(--shot-mark);
+		border-radius: 0.3rem;
+		transition:
+			background-color 0.2s,
+			box-shadow 0.2s;
+	}
+	.shot-box.is-active {
+		background: rgb(214 36 110 / 0.16);
+		box-shadow: 0 0 0 4px rgb(214 36 110 / 0.35);
+	}
+	.shot-number {
+		display: grid;
+		place-items: center;
+		flex: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 50%;
+		background: var(--shot-mark);
+		color: #fff;
+		font: 700 0.8rem/1 var(--sl-font, system-ui), system-ui, sans-serif;
+	}
+	.shot-box .shot-number {
+		position: absolute;
+		top: 0;
+		left: 0;
+		translate: -75% -75%;
+		width: 1.25rem;
+		height: 1.25rem;
+		font-size: 0.7rem;
+		box-shadow: 0 0 0 2px #fff;
+	}
+	.shot-box .at-left {
+		top: 50%;
+		translate: calc(-100% - 3px) -50%;
+	}
+	.shot-box .at-right {
+		top: 50%;
+		left: 100%;
+		translate: 3px -50%;
+	}
+	.shot-box .at-top {
+		left: 50%;
+		translate: -50% calc(-100% - 3px);
+	}
+	.shot ol {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: 0.75rem 1.5rem;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.shot li {
+		display: flex;
+		gap: 0.75rem;
+		margin: 0;
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+	}
+	.shot li strong {
+		display: block;
+		color: var(--sl-color-white);
+	}
+	.shot-dialog {
+		width: 100vw;
+		height: 100dvh;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: rgb(0 5 40 / 0.88);
+	}
+	.shot-dialog::backdrop {
+		background: none;
+	}
+	.shot-scroll {
+		display: grid;
+		width: 100%;
+		height: 100%;
+		padding: 3.5rem 1.25rem 1.25rem;
+		overflow: auto;
+	}
+	.shot-scroll .shot-frame {
+		width: min(100%, 98rem, calc((100dvh - 5rem) * var(--ratio)));
+		min-width: 56rem;
+		margin: auto;
+		box-shadow: none;
+	}
+	.shot-close {
+		position: fixed;
+		top: 0.5rem;
+		right: 1rem;
+		z-index: 1;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 0;
+		border-radius: 50%;
+		background: #fff;
+		color: #00053d;
+		font-size: 1.6rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+	@media (max-width: 40rem) {
+		.shot-open .shot-box {
+			border-width: 1.5px;
+		}
+		.shot-open .shot-number {
+			width: 1rem;
+			height: 1rem;
+			font-size: 0.6rem;
+			box-shadow: 0 0 0 1px #fff;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.shot-box {
+			transition: none;
+		}
+	}
+</style>

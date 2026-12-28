@@ -1,0 +1,50 @@
+---
+title: Analytics dashboards
+description: Reading the SLA & OLA and IT Operations dashboards in Opsore Analytics.
+sidebar:
+  order: 7
+---
+
+import AnnotatedScreenshot from '../../../components/AnnotatedScreenshot.astro';
+
+**Opsore Analytics** turns your service desk data into charts. Use it to see trends, compare sites and prepare reviews. For what is happening right now, use the [SLA Dashboard](/docs/product-documentation/service-desk/sla-dashboard/).
+
+**Where to find it:** Analytics has its own web address, separate from the main app. Ask your admin for the link and access.
+
+## SLA & OLA dashboard
+
+This dashboard answers one question: are we keeping our promises?
+
+- **SLA** is the promise made to users.
+- **OLA** is the agreement between internal teams that makes the SLA possible.
+
+<AnnotatedScreenshot name="slaOlaAnalytics" />
+
+### Results by site
+
+Further down, the same results are split by group, by target type (response or resolution) and by site.
+
+<AnnotatedScreenshot name="slaBySite" />
+
+### Filters
+
+The panel on the left has four filters: **Date range**, **Site**, **Department** and **Group**. Choose your values, then click **Apply filters**. **Clear all** resets them.
+
+### What to look for
+
+| What you see | What to check |
+| --- | --- |
+| **% met per week** is falling | Has the number of tickets grown, or the team become smaller? |
+| Critical tickets do worse than low ones | Are critical tickets assigned straight away? Add an [escalation level](/docs/product-documentation/admin/sla-ola/#escalation-levels). |
+| One site does much worse than the others | Check that site's [business calendar](/docs/product-documentation/admin/instance-config/#business-calendar) and staffing. |
+| Many response breaches | Tickets may be waiting unassigned. Check the *Unassigned* tab in [Incidents](/docs/product-documentation/service-desk/incidents/). |
+
+## IT Operations dashboard
+
+One page for the whole IT team: tickets, problems, changes and assets.
+
+<AnnotatedScreenshot name="itOperations" />
+
+:::tip
+Read **Backlog** and **MTTR** together. If both are rising, tickets are arriving faster than the team can finish them.
+:::

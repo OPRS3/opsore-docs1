@@ -1,0 +1,159 @@
+---
+// Home page hero: title, search box and buttons, plus a 3D scene (Three.js) and an entrance animation (GSAP).
+import Default from '@astrojs/starlight/components/Hero.astro';
+import { Icon, LinkButton } from '@astrojs/starlight/components';
+
+// The 404 page also has a hero: leave that one plain.
+const { id, data } = Astro.locals.starlightRoute.entry;
+const { title = data.title, tagline, actions = [] } = data.hero ?? {};
+const animated = id !== '404' && !id.endsWith('/404');
+---
+
+{
+	animated ? (
+		<div class="opsore-hero">
+			<script is:inline>
+				// Hide the hero text before first paint so GSAP can bring it in.
+				// If the animation has not started after 2.5s, show the text anyway.
+				if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.documentElement.classList.add('hero-pending');
+					setTimeout(() => document.documentElement.classList.remove('hero-pending'), 2500);
+				}
+			</script>
+			<div class="hero">
+				<h1 id="_top" data-page-title set:html={title} />
+				{tagline && <div class="tagline" set:html={tagline} />}
+				<button class="hero-search" data-hero-search>
+					<Icon name="magnifier" size="1.25rem" />
+					{Astro.locals.t('search.label')}
+				</button>
+				<div class="actions">
+					{actions.map(({ text, link, icon, variant }) => (
+						<LinkButton href={link} variant={variant} icon={icon?.name}>
+							{text}
+						</LinkButton>
+					))}
+				</div>
+			</div>
+			<div class="opsore-hero-scene" data-hero-scene aria-hidden="true" />
+		</div>
+	) : (
+		<Default />
+	)
+}
+
+<script>
+	// This small script is on every page; the libraries are only downloaded on the home pages.
+	const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
+
+	// The big search box opens the same search as the one in the header.
+	document.querySelector('[data-hero-search]')?.addEventListener('click', (event) => {
+		// Otherwise this same click counts as "outside the search" and closes it again.
+		event.stopPropagation();
+		document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.click();
+	});
+
+	if (scene) {
+		const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		if (!reduceMotion) {
+			import('../scripts/home-animations')
+				.then(({ startHomeAnimations }) => startHomeAnimations())
+				.catch(() => document.documentElement.classList.remove('hero-pending'));
+		}
+
+		// The scene is hidden on small screens, so phones never download Three.js.
+		if (!reduceMotion && matchMedia('(min-width: 50rem)').matches) {
+			const load = () =>
+				import('../scripts/hero-scene')
+					.then(({ startHeroScene }) => startHeroScene(scene))
+					// No WebGL or a failed download: the page simply keeps its gradient.
+					.catch(() => scene.remove());
+			if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2000 });
+			else setTimeout(load, 200);
+		}
+	}
+</script>
+
+<style>
+	.opsore-hero {
+		position: relative;
+	}
+
+	.hero {
+		display: grid;
+		justify-items: start;
+		gap: 1.5rem;
+	}
+
+	h1 {
+		color: #ffffff;
+		font-size: clamp(2.5rem, 1.25rem + 5vw, 4.5rem);
+		font-weight: 700;
+		line-height: 1.05;
+	}
+
+	h1 :global(.accent) {
+		color: #b9b8ff;
+	}
+
+	.tagline {
+		max-width: 34rem;
+		color: #dce7ff;
+		font-size: clamp(1rem, 0.9rem + 0.6vw, 1.25rem);
+	}
+
+	.hero-search {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: min(100%, 34rem);
+		padding: 0.9rem 1.25rem;
+		border: 0;
+		border-radius: 0.75rem;
+		background: #ffffff;
+		color: #46507a;
+		font: inherit;
+		cursor: text;
+		box-shadow: 0 10px 30px rgba(0, 5, 61, 0.35);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 1.5rem;
+	}
+
+	.opsore-hero-scene {
+		display: none;
+	}
+
+	@media (min-width: 50rem) {
+		.hero {
+			max-width: 62%;
+		}
+
+		.opsore-hero-scene {
+			display: block;
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 0;
+			width: 36%;
+			pointer-events: none;
+		}
+	}
+
+	.opsore-hero-scene :global(canvas) {
+		display: block;
+		opacity: 0;
+		transition: opacity 0.8s ease;
+	}
+
+	.opsore-hero-scene :global(canvas.is-ready) {
+		opacity: 1;
+	}
+
+	:global(.hero-pending) .opsore-hero :global(:is(h1, .tagline, .hero-search, .actions)) {
+		visibility: hidden;
+	}
+</style>

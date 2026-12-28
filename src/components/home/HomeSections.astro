@@ -1,0 +1,141 @@
+---
+// Everything below the hero on the home page, built with shadcn/ui. The text lives in ./content.ts.
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { ArrowRight } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import '@/styles/home.css';
+import AnnotatedScreenshot from '../AnnotatedScreenshot.astro';
+import { categories, customers, homeContent } from './content';
+import { GuideCarousel } from './GuideCarousel';
+import { icons } from './icons';
+import { PathTabs } from './PathTabs';
+import { QuestionTabs } from './QuestionTabs';
+import { ScreenshotTabs } from './ScreenshotTabs';
+
+const { lang } = Astro.props as { lang: 'en' | 'hinglish' };
+const t = homeContent[lang];
+const prefix = lang === 'en' ? '' : `${lang}/`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+async function load(page: string) {
+	const entry = await getEntry('docs', prefix + page);
+	if (!entry) throw new Error(`Home page links to a missing page: ${prefix}${page}`);
+	const words = (entry.body ?? '').split(/\s+/).length;
+	return {
+		title: entry.data.title,
+		description: entry.data.description,
+		href: `${base}/${prefix}${page}/`,
+		time: t.minutes(Math.max(1, Math.round(words / 200))),
+		category: categories[page.split('/')[0]],
+	};
+}
+const loadAll = (pages: string[]) => Promise.all(pages.map(load));
+
+const questions = await Promise.all(t.questions.items.map(async ({ q, a, page }) => ({ q, a, link: await load(page) })));
+const paths = await Promise.all(
+	t.paths.items.map(async ({ role, icon, text, pages }) => ({ role, icon, text, links: await loadAll(pages) })),
+);
+const screens = await Promise.all(
+	t.screens.items.map(async ({ page, ...item }) => ({ ...item, href: (await load(page)).href })),
+);
+const features = await Promise.all(t.features.items.map(async (i) => ({ ...i, link: await load(i.page) })));
+const popular = await loadAll(t.popular.pages);
+
+const section = 'grid grid-cols-1 justify-items-start';
+const heading = 'mt-4 mb-8 max-w-3xl text-3xl leading-tight font-bold tracking-tight text-(--sl-color-white) md:text-4xl';
+const eyebrow = 'px-3 py-1 text-sm';
+---
+
+<div class="home not-content grid grid-cols-1 gap-20 pt-4 pb-12 md:gap-28">
+	<section class={section}>
+		<Badge className={eyebrow}>{t.questions.eyebrow}</Badge>
+		<h2 class={heading} data-split>{t.questions.title}</h2>
+		<div class="w-full" data-reveal>
+			<QuestionTabs client:load label={t.questions.eyebrow} more={t.questions.more} items={questions} />
+		</div>
+	</section>
+
+	<section class={section}>
+		<Badge className={eyebrow}>{t.paths.eyebrow}</Badge>
+		<h2 class={heading} data-split>{t.paths.title}</h2>
+		<div class="w-full" data-reveal>
+			<PathTabs client:visible label={t.paths.eyebrow} start={t.paths.start} items={paths} />
+		</div>
+	</section>
+
+	<section class={section}>
+		<Badge className={eyebrow}>{t.screens.eyebrow}</Badge>
+		<h2 class={heading} data-split>{t.screens.title}</h2>
+		<div class="w-full" data-reveal>
+			<ScreenshotTabs client:visible label={t.screens.eyebrow} more={t.screens.more} items={screens}>
+				<AnnotatedScreenshot slot="slaDashboard" name="slaDashboard" />
+				<AnnotatedScreenshot slot="slaOlaSettings" name="slaOlaSettings" />
+				<AnnotatedScreenshot slot="ticket" name="ticket" />
+				<AnnotatedScreenshot slot="itOperations" name="itOperations" />
+			</ScreenshotTabs>
+		</div>
+	</section>
+
+	<section class={section}>
+		<Badge className={eyebrow}>{t.customers.eyebrow}</Badge>
+		<h2 class={heading} data-split>{t.customers.title}</h2>
+		<ul class="grid w-full gap-5 sm:grid-cols-2">
+			{
+				customers.map(({ name, light, dark }) => (
+					<li data-reveal>
+						<Card className="h-full items-center gap-4 px-6 py-10 text-center transition duration-300 hover:border-primary hover:shadow-xl">
+							<Image class="h-14 w-auto max-w-full object-contain dark:hidden" src={light} alt="" height={112} densities={[1, 2]} />
+							<Image class="hidden h-14 w-auto max-w-full object-contain dark:block" src={dark} alt="" height={112} densities={[1, 2]} />
+							<span class="text-sm text-muted-foreground">{name}</span>
+						</Card>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class={section}>
+		<Badge className={eyebrow}>{t.features.eyebrow}</Badge>
+		<h2 class={heading} data-split>{t.features.title}</h2>
+		<ul class="grid w-full gap-5 md:grid-cols-3">
+			{
+				features.map(({ title, text, icon, link }) => {
+					const Icon = icons[icon];
+					return (
+						<li data-reveal>
+							<a
+								href={link.href}
+								class="group block h-full rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+							>
+								<Card className="relative h-full overflow-hidden transition duration-300 group-hover:border-primary group-hover:shadow-xl motion-safe:group-hover:-translate-y-1.5">
+									<div class="absolute -top-16 -right-16 size-44 rounded-full bg-primary/15 blur-2xl transition duration-500 group-hover:bg-primary/40" />
+									<CardHeader className="relative flex-1 content-start gap-4">
+										<span class="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground">
+											<Icon className="size-6" />
+										</span>
+										<CardTitle className="text-xl leading-snug">{title}</CardTitle>
+										<CardDescription className="text-base leading-relaxed">{text}</CardDescription>
+									</CardHeader>
+									<CardFooter className="relative gap-1.5 text-sm font-semibold text-primary dark:text-ring">
+										{t.features.more}
+										<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+									</CardFooter>
+								</Card>
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+	</section>
+
+	<section class={section}>
+		<Badge className={eyebrow}>{t.popular.eyebrow}</Badge>
+		<h2 class={heading} data-split>{t.popular.title}</h2>
+		<div class="w-full" data-reveal>
+			<GuideCarousel client:visible label={t.popular.eyebrow} open={t.popular.open} items={popular} />
+		</div>
+	</section>
+</div>
