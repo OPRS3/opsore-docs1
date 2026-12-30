@@ -14,6 +14,42 @@
 	--sl-color-accent-high: #132a6b;
 }
 
+/* Thinner scrollbars: the page, the sidebar and the "On this page" list. */
+::-webkit-scrollbar {
+	width: 4px;
+	height: 4px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	border-radius: 4px;
+	background: var(--sl-color-gray-4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: var(--sl-color-gray-3);
+}
+
+/* Firefox has no pixel width for scrollbars: "thin" is its narrowest. */
+@supports not selector(::-webkit-scrollbar) {
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: var(--sl-color-gray-4) transparent;
+	}
+}
+
+/* Home page: no scrollbar at the side. The page still scrolls with the wheel, touch and keyboard. */
+html[data-has-hero] {
+	scrollbar-width: none;
+}
+
+html[data-has-hero]::-webkit-scrollbar {
+	display: none;
+}
+
 /* Home page: one long gradient behind the whole top of the page — deep navy,
    through blue, then fading softly into the normal page background, so the
    colour never stops at a hard edge. */
@@ -63,8 +99,17 @@
 	border-bottom-color: transparent;
 }
 
+/* Search box in the header: no fill, only the outline, on every page. */
+header.header site-search button[data-open-modal] {
+	background-color: transparent;
+}
+
+/* Hide the "Ctrl K" hint in the search box. The shortcut itself still works. */
+header.header site-search button[data-open-modal] kbd {
+	display: none;
+}
+
 [data-has-hero] header.header site-search button[data-open-modal] {
-	background-color: rgba(255, 255, 255, 0.14);
 	border-color: rgba(255, 255, 255, 0.4);
 	color: #ffffff;
 }

@@ -1,6 +1,6 @@
 ---
-// Page footer. Starlight's own footer (last updated, previous / next) stays on top.
-// The home page then gets the full site footer; doc pages get one short line, so reading is not interrupted.
+// Page footer. On doc pages Starlight's own footer (last updated, previous / next) stays on top, with one short
+// line under it, so reading is not interrupted. The home page gets the full site footer.
 // The opsore.com links match the footer of the main website.
 import Default from '@astrojs/starlight/components/Footer.astro';
 import logo from '../assets/opsore-logo.svg';
@@ -63,7 +63,8 @@ const shortLinks = [
 ];
 ---
 
-<Default />
+{/* The home page has no last-updated date or previous / next links, so Starlight's footer would only add empty space there. */}
+{!isHome && <Default />}
 
 {
 	isHome ? (
@@ -134,7 +135,7 @@ const shortLinks = [
 	/* Home page: the dark navy block from the main website. The text stays in the page column;
 	   the shadow carries the colour to both edges of the screen and down to the end of the page. */
 	.site-footer {
-		margin-top: 3rem;
+		margin-top: 1rem;
 		padding-block: clamp(2rem, 5vw, 3.5rem) 1rem;
 		background: var(--opsore-navy);
 		box-shadow: 0 0 0 100vmax var(--opsore-navy);
