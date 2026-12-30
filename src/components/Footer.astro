@@ -1,0 +1,241 @@
+---
+// Page footer. Starlight's own footer (last updated, previous / next) stays on top.
+// The home page then gets the full site footer; doc pages get one short line, so reading is not interrupted.
+// The opsore.com links match the footer of the main website.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import logo from '../assets/opsore-logo.svg';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const site = 'https://opsore.com';
+const isHome = Astro.locals.starlightRoute.entry.data.template === 'splash';
+const year = new Date().getFullYear();
+
+const contact = [
+	{ text: '+91 93159 27676', href: 'tel:+919315927676' },
+	{ text: 'Chat on WhatsApp', href: 'https://wa.me/919315927676' },
+	{ text: 'Follow on LinkedIn', href: 'https://www.linkedin.com/showcase/opsore/' },
+	{ text: 'Watch on YouTube', href: 'https://www.youtube.com/channel/UCNao5Dn25Pxk4nXY2j9yrEw' },
+];
+
+const columns = [
+	{
+		title: 'Documentation',
+		links: [
+			{ text: 'Getting Started', href: `${base}/getting-started/what-is-opsore/` },
+			{ text: 'Service Desk', href: `${base}/service-desk/incidents/` },
+			{ text: 'Assets & CMDB', href: `${base}/assets-cmdb/assets/` },
+			{ text: 'Admin Center', href: `${base}/admin/admin-center/` },
+		],
+	},
+	{
+		title: 'Product',
+		links: [
+			{ text: 'All features', href: `${site}/features` },
+			{ text: 'Pricing', href: `${site}/pricing` },
+			{ text: 'Book a demo', href: `${site}/book-demo` },
+			{ text: 'Start free', href: `${site}/get-started` },
+		],
+	},
+	{
+		title: 'Company',
+		links: [
+			{ text: 'About Opsore', href: `${site}/about-us` },
+			{ text: 'Careers', href: `${site}/careers` },
+			{ text: 'Contact us', href: `${site}/contact-us` },
+		],
+	},
+	{
+		title: 'Legal',
+		links: [
+			{ text: 'Terms of Service', href: `${site}/terms-of-services` },
+			{ text: 'Privacy policy', href: `${site}/privacy-policy` },
+			{ text: 'Cookies policy', href: `${site}/cookies-policy` },
+		],
+	},
+];
+
+// The short line on doc pages.
+const shortLinks = [
+	{ text: 'opsore.com', href: `${site}/` },
+	{ text: 'Contact us', href: `${site}/contact-us` },
+	{ text: 'Privacy policy', href: `${site}/privacy-policy` },
+	{ text: 'Terms of Service', href: `${site}/terms-of-services` },
+];
+---
+
+<Default />
+
+{
+	isHome ? (
+		<div class="site-footer not-content">
+			<div class="top">
+				<div class="brand">
+					<a class="logo" href={`${base}/`}>
+						<img src={logo.src} alt="" width="36" height="36" />
+						Opsore Docs
+					</a>
+					<p>Every Opsore module, explained in plain language.</p>
+					<ul>
+						{contact.map(({ text, href }) => (
+							<li>
+								<a href={href}>{text}</a>
+							</li>
+						))}
+					</ul>
+				</div>
+				{columns.map(({ title, links }) => (
+					<nav aria-label={title}>
+						<h2>{title}</h2>
+						<ul>
+							{links.map(({ text, href }) => (
+								<li>
+									<a href={href}>{text}</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				))}
+			</div>
+			<div class="bottom">
+				<span>© {year} Opsore Inc. All rights reserved.</span>
+				<span>A product of Lalinx Technologies</span>
+			</div>
+		</div>
+	) : (
+		<div class="short-footer not-content">
+			<span>© {year} Opsore Inc.</span>
+			<ul>
+				{shortLinks.map(({ text, href }) => (
+					<li>
+						<a href={href}>{text}</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	)
+}
+
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+
+	/* Home page: the dark navy block from the main website. The text stays in the page column;
+	   the shadow carries the colour to both edges of the screen and down to the end of the page. */
+	.site-footer {
+		margin-top: 3rem;
+		padding-block: clamp(2rem, 5vw, 3.5rem) 1rem;
+		background: var(--opsore-navy);
+		box-shadow: 0 0 0 100vmax var(--opsore-navy);
+		clip-path: inset(0 -100vmax -100vmax);
+		color: #c5cdea;
+		font-size: var(--sl-text-sm);
+	}
+
+	.top {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+		gap: 2.5rem 2rem;
+	}
+
+	.brand {
+		grid-column: 1 / -1;
+	}
+
+	.brand p {
+		max-width: 20rem;
+		margin: 1rem 0 1.25rem;
+	}
+
+	.logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		color: #ffffff;
+		font-size: var(--sl-text-xl);
+		font-weight: 700;
+	}
+
+	.logo img {
+		padding: 2px;
+		border-radius: 8px;
+		background: #ffffff;
+	}
+
+	.site-footer li + li {
+		margin-top: 0.6rem;
+	}
+
+	.site-footer li a:hover {
+		color: #ffffff;
+	}
+
+	.brand li a {
+		color: #ffffff;
+		font-weight: 600;
+	}
+
+	h2 {
+		margin: 0 0 1rem;
+		color: #ffffff;
+		font-size: var(--sl-text-xs);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.bottom {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		margin-top: 2.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
+		color: #9aa5cc;
+	}
+
+	@media (min-width: 64rem) {
+		.top {
+			grid-template-columns: 1.6fr repeat(4, 1fr);
+		}
+
+		.brand {
+			grid-column: auto;
+		}
+	}
+
+	/* Doc pages: one quiet line under the previous / next links. */
+	.short-footer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		margin-top: 2rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+	}
+
+	.short-footer ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+	}
+
+	.short-footer a:hover {
+		color: var(--sl-color-white);
+	}
+</style>
