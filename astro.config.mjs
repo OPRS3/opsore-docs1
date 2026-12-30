@@ -35,8 +35,8 @@ export default defineConfig({
 			logo: { src: './src/assets/opsore-logo.svg', alt: 'Opsore' },
 			favicon: '/favicon.svg',
 			customCss: ['./src/styles/custom.css'],
-			// Home page hero with the 3D scene and entrance animation.
-			components: { Hero: './src/components/Hero.astro' },
+			// Home page hero with the 3D scene and entrance animation; footer with the site links.
+			components: { Hero: './src/components/Hero.astro', Footer: './src/components/Footer.astro' },
 			lastUpdated: true,
 			sidebar: [
 				{
